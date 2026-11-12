@@ -1,0 +1,21 @@
+# Channel / brand profile: pass with --profile. Top-level keys are EditorialProfile fields;
+# other config sections (render, scoring, ...) may be overridden here too.
+
+target_audience: curious adults who like science explained without jargon
+content_category: science & space
+platforms: [tiktok, instagram_reels, youtube_shorts, youtube]
+clip_duration: {min: 25, target: 50, max: 85}
+tone: warm, curious, precise - never sensational
+brand_name: Orbit Notes
+brand_description: short science explainers from long interviews
+topics_prioritize: [daily life in space, surprising physics, career advice for students]
+topics_avoid: [politics]
+instructions: >
+  Prefer moments where a guest explains something concrete with an example or a story.
+  Titles must be factual; no exaggerated claims.
+output_language: en
+speaker_names: {}               # e.g. {SPEAKER_00: Host, SPEAKER_01: Guest}
+
+render:
+  subtitles:
+    highlight_color: "#4FC3F7"

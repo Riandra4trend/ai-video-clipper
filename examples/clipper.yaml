@@ -1,0 +1,60 @@
+# Example clipper.yaml (copy to the directory you run from, or pass --config).
+# Every key is optional; omitted keys use the defaults in src/clipper/config.py.
+
+paths:
+  workspace: workspace          # all artifacts, caches and exports
+
+download:                       # URL inputs (yt-dlp); files cached in <workspace>/downloads
+  format: "bv*+ba/b"            # yt-dlp -f
+  max_resolution: 1080          # best stream up to 1080p, H.264/AAC preferred
+  js_runtime: auto              # for YouTube: auto | deno | node | quickjs | bun | name:path
+
+reasoning:
+  backend: auto                 # auto | claude-code | codex | command | heuristic
+  claude_code:
+    model: sonnet               # alias understood by your Claude Code version
+    effort: null                # low | medium | high | xhigh | max
+  codex:
+    model: gpt-5.6-luna         # must be listed by `codex debug models` for ChatGPT login
+    reasoning_effort: medium
+  task_models: {}               # e.g. {discovery: haiku} to use a cheaper model for triage
+  max_calls_per_run: 60         # hard stop for subscription usage per pipeline run
+  max_parallel: 2
+
+asr:
+  model: auto                   # auto = large-v3-turbo on CUDA, small on CPU
+  language: null                # null = detect; e.g. "en", "id"
+  vocabulary: []                # names/terms that ASR should spell correctly
+
+diarization:
+  enabled: true
+  num_speakers: null            # set when known (more reliable clustering)
+
+discovery:
+  prefilter_count: 40
+  discovery_count: 18
+  verify_count: 8
+  final_count: 6
+
+scoring:
+  weights: {hook: 0.20, standalone: 0.20, storytelling: 0.20, clarity: 0.15,
+            audience: 0.10, visual: 0.10, novelty: 0.05}
+  min_final_score: 5.5
+
+render:
+  aspects: ["9:16", "16:9"]     # or set via --aspect vertical|horizontal|both|square
+  portrait_layout: auto         # auto | crop | split | fit
+  landscape_layout: auto        # auto | preserve | crop | fit
+  subtitles:
+    font: Arial
+    highlight_color: "#FFD400"
+  export:
+    video_codec: libx264        # h264_nvenc for NVIDIA hardware encoding
+    crf: 20
+    loudness_lufs: -14
+
+qa:
+  asr_verify: true              # re-transcribe each render to verify burned captions
+
+review:
+  require_approval: false       # true = render only clips approved with `clipper approve`

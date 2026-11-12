@@ -1,0 +1,20 @@
+# Benchmark dataset for `python -m clipper eval examples/benchmark.yaml --out results.json`.
+#
+# reference_clips must come from a human review (clips an editor would publish, in source
+# seconds). None are shipped: add your own after reviewing the source. Without references the
+# run still reports transcript WER, completeness, duplicates, QA pass rate, framing coverage and
+# resources/LLM usage per delivered clip; precision/recall/boundary error need references.
+
+name: sample-podcasts
+target: render            # "edl" evaluates selection only (no rendering)
+match_iou: 0.5            # temporal IoU needed to count a selected clip as matching a reference
+overrides:
+  reasoning: {backend: claude-code}
+videos:
+  - path: data/samples/startalk_iss.mp4
+    # job: <existing job id>   # evaluate an existing job instead of creating a new one
+    reference_transcript: data/samples/startalk_iss.srt   # NASA captions (not fully verbatim)
+    metadata:
+      title: Expedition 61 in-flight interview with Neil deGrasse Tyson (StarTalk)
+    reference_clips: []
+    #  - {start: 0.0, end: 0.0, label: "describe the moment"}
