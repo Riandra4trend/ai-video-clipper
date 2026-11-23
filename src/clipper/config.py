@@ -294,7 +294,12 @@ class RenderConfig(Model):
 class QAConfig(Model):
     enabled: bool = True
     asr_verify: bool = True
-    asr_verify_model: str = "base"
+    asr_verify_model: str = Field(
+        default="auto",
+        description="Whisper model re-checking burned captions; auto = the transcription model "
+        "(large-v3-turbo on CUDA, small on CPU). base misheard 31-84% of fast Indonesian speech "
+        "that large-v3-turbo matched within 3-17%",
+    )
     max_wer: float = 0.35
     black_min_s: float = 0.25
     silence_db: float = -45.0

@@ -77,10 +77,15 @@ clip × aspect render is cached by a hash of exactly the inputs that affect its 
   pauses, speaker runs and stats (with face-track mapping), lexical TextTiling topics.
   Diarization noise is contained here: short label flips glued into another speaker's
   unfinished phrase are relabelled (pause-separated one-word replies are kept); sentence
-  boundaries come from punctuation, strong pauses, speaker changes and unpunctuated ASR segment
-  ends; run-on sentences over `max_sentence_s` split at their last clause comma/pause rather
-  than mid-phrase. Diarization is rated reliable when 1-8 main speakers (≥ 3% talk time each)
-  cover ≥ 90% of speech; the rating is stated in the semantic prompt.
+  boundaries come from punctuation, strong pauses, unpunctuated ASR segment ends and speaker
+  changes, the latter only when the labels are rated reliable; run-on sentences over
+  `max_sentence_s` split at their last clause comma/pause rather than mid-phrase. Diarization is
+  rated reliable when 1-8 main speakers (≥ 3% talk time each) cover ≥ 90% of speech; the rating
+  is stated in the semantic prompt. A sentence is *complete* (`terminal`) when it ends with
+  . ? !, or, in a transcript whose ASR leaves sentence ends unpunctuated (fewer than half of its
+  ≥ 0.6 s pauses follow . ? !), when a ≥ 0.6 s pause follows. On a fast Indonesian podcast
+  (121 diarization labels, 15% of pauses punctuated) this turned 714 fragments into 387
+  sentences and the 4 verified clips rejected as cut off into 0; English output is unchanged.
 - **Layer 2 – semantics** (`GlobalContext`): one LLM pass over the compact transcript
   (`[id] text` lines with speaker/time headers per paragraph; chunked + merged for very long
   videos) → summary, topics, narrative units with `depends_on` / `pays_off` links,
@@ -154,7 +159,9 @@ variables are stripped by default so subscription runs never silently switch to 
   EBU R128 loudness normalization, optional ducked music; exact frame count and padded/trimmed
   audio for exact duration and A/V sync. Items are cached in `jobs/<job>/render_cache/<hash>`.
 - **QA**: duration, word-boundary cuts, cut-off speech, subtitle sync/accuracy, ASR re-check of
-  burned captions, black frames, decode errors, loudness/true peak, silence, resolution, subject
+  burned captions (with the transcription model by default: Whisper `base` misheard 31-84% of a
+  fast Indonesian podcast whose captions `large-v3-turbo` matched within 3-17%), black frames,
+  decode errors, loudness/true peak, silence, resolution, subject
   framing, screen content cropped, narrative completeness. Failures trigger targeted repairs
   (boundary shift, audio re-mux, head/tail trim, layout fallback, encoder fallback) on that clip
   only.

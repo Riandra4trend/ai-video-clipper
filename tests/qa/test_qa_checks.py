@@ -11,6 +11,7 @@ from clipper.config import AppConfig, RenderConfig
 from clipper.media.ffmpeg import Tools
 from clipper.qa.checks import (
     QAInputs,
+    asr_check,
     boundary_checks,
     cut_off_check,
     narrative_check,
@@ -143,6 +144,20 @@ def test_narrative_flags_dangling_start_and_open_end() -> None:
     check = narrative_check(clip_for(tr, 8, 11, tr[8].start - 0.1, tr[11].end + 0.3))
     assert not check.passed and check.severity == "warning"
     assert "dangling" in check.message and "mid-sentence" in check.message
+
+
+def test_narrative_accepts_pause_ended_sentences_when_asr_does_not_punctuate() -> None:
+    tr: list[Word] = []
+    t = 0.0
+    for _ in range(12):  # unpunctuated phrases, 1 s pauses between them
+        for tok in ("terus", "kita", "jalan", "bareng"):
+            tr.append(Word(i=len(tr), text=tok, start=round(t, 3), end=round(t + 0.3, 3), prob=0.9))
+            t += 0.4
+        t += 1.0
+    at_pause = clip_for(tr, 0, 7, 0.0, tr[7].end + 0.3)
+    assert narrative_check(at_pause, tr).passed
+    mid_phrase = narrative_check(clip_for(tr, 0, 6, 0.0, tr[6].end + 0.05), tr)
+    assert not mid_phrase.passed and "mid-sentence" in mid_phrase.message
 
 
 # ---------------------------------------------------------------- repairs
@@ -326,3 +341,34 @@ def test_subtitle_sync_and_accuracy_detect_tampering(tmp_path: Path) -> None:
     assert shifted != ass
     assert not run(shifted)["subtitle_sync"].passed
     assert not run(ass.replace("launched", "lunched"))["subtitle_accuracy"].passed
+
+
+def test_caption_recheck_auto_uses_the_transcription_model(tmp_path: Path) -> None:
+    tr = transcript()
+    clip = clip_for(tr, 0, 3, tr[0].start - 0.12, tr[3].end + 0.35)
+    used: list[str] = []
+
+    def transcriber(video: Path, *, model: str, models_dir: Path, language: str | None) -> str:
+        used.append(model)
+        return "We launched at dawn."
+
+    qi = QAInputs(
+        tools=Tools("ffmpeg", "ffprobe"),
+        cfg=AppConfig.model_validate({"asr": {"model": "medium"}}),
+        clip=clip,
+        spec=RenderSpec(
+            aspect="9:16",
+            width=1080,
+            height=1920,
+            fps=30.0,
+            subtitles=SubtitleStyle(),
+            export=ExportSettings(),
+        ),
+        video=tmp_path / "x.mp4",
+        ass_path=None,
+        language="en",
+        transcriber=transcriber,
+    )
+    check = asr_check(qi, clip.words)
+    assert used == ["medium"]  # resolved, never the literal "auto"
+    assert check.passed and check.measured["model"] == "medium"

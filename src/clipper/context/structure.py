@@ -40,6 +40,29 @@ from clipper.storage.io import write_model
 STRUCTURE_FILE = "structure.json"
 STRONG_PAUSE_S = 1.2
 SEGMENT_PAUSE_S = 0.6
+PUNCTUATED_SHARE = 0.5
+"""A transcript marks its sentence ends when at least this share of its clear pauses (>=
+SEGMENT_PAUSE_S) follow . ? ! - 86% on an English interview, 15% on a fast conversational
+Indonesian podcast, where Whisper leaves most sentence ends unpunctuated."""
+MIN_PUNCTUATION_EVIDENCE = 10
+
+
+def transcript_punctuated(words: Sequence[Word]) -> bool:
+    """Does the ASR mark sentence ends with punctuation? (Too few pauses to tell: assume so.)"""
+    pauses = [a for a, b in itertools.pairwise(words) if b.start - a.end >= SEGMENT_PAUSE_S]
+    if len(pauses) < MIN_PUNCTUATION_EVIDENCE:
+        return True
+    return sum(is_terminal(w.text) for w in pauses) >= PUNCTUATED_SHARE * len(pauses)
+
+
+def ends_sentence(words: Sequence[Word], k: int, punctuated: bool) -> bool:
+    """``words[k]`` closes a sentence: terminal punctuation or, in a transcript that leaves
+    sentence ends unmarked, a clear pause after it (or the end of the transcript)."""
+    if is_terminal(words[k].text):
+        return True
+    return not punctuated and (
+        k + 1 >= len(words) or words[k + 1].start - words[k].end >= SEGMENT_PAUSE_S
+    )
 
 
 # ---------------------------------------------------------------- speakers
@@ -147,12 +170,15 @@ def split_sentences(
     transcript: Transcript,
     word_speakers: Sequence[str | None],
     cfg: StructureConfig,
+    *,
+    split_on_speakers: bool = True,
 ) -> list[tuple[int, int]]:
     """Half-open word ranges of sentences.
 
-    Boundaries: terminal punctuation, strong pauses, speaker changes, unpunctuated ASR segment
-    ends followed by a pause. Over-long run-on sentences are split at their last clause
-    boundary (comma/pause), never at a hesitation inside a phrase when a clause break exists.
+    Boundaries: terminal punctuation, strong pauses, speaker changes (only when the labels are
+    consistent: noisy diarization flips mid-phrase), unpunctuated ASR segment ends followed by a
+    pause. Over-long run-on sentences are split at their last clause boundary (comma/pause),
+    never at a hesitation inside a phrase when a clause break exists.
     """
     words = transcript.words
     if not words:
@@ -169,7 +195,8 @@ def split_sentences(
                 bounds.append((start, k + 1))
                 start = k + 1
         speaker_change = (
-            not last
+            split_on_speakers
+            and not last
             and word_speakers[i] is not None
             and word_speakers[i + 1] is not None
             and word_speakers[i] != word_speakers[i + 1]
@@ -197,6 +224,8 @@ def build_sentences(
     bounds: Sequence[tuple[int, int]],
     scenes: SceneAnalysis,
     audio: AudioAnalysis,
+    *,
+    punctuated: bool = True,
 ) -> list[Sentence]:
     words = transcript.words
     scene_starts = [s.start for s in scenes.scenes]
@@ -231,7 +260,7 @@ def build_sentences(
                 speaker=speaker,
                 speaker_confidence=conf,
                 is_question=looks_like_question(text),
-                terminal=is_terminal(span[-1].text),
+                terminal=ends_sentence(words, we - 1, punctuated),
                 low_conf_words=sum(1 for w in span if w.prob < 0.5),
                 scene=scene,
                 events=ev_ids,
@@ -386,7 +415,8 @@ def diarization_consistent(speakers: Sequence[SpeakerStats]) -> bool:
 
 class StructureStage(Stage):
     name = "structure"
-    version = "2"
+    version = "3"  # 3: pause-ended sentences when the ASR does not punctuate; no splits at
+    # speaker changes when the diarization labels are inconsistent
     scope = "source"
     deps = ("transcribe", "diarize", "vad", "scenes", "audio", "visual")
     description = "Layer 1: sentences, paragraphs, speakers, topics, references"
@@ -409,8 +439,18 @@ class StructureStage(Stage):
         word_speakers = smooth_word_speakers(
             transcript.words, assign_word_speakers(transcript.words, diar.turns)
         )
-        bounds = split_sentences(transcript, word_speakers, cfg)
-        sentences = build_sentences(transcript, word_speakers, bounds, scenes, audio)
+        # Talk time per label comes from the words alone, so label consistency (which decides
+        # whether speaker changes may split sentences) is known before splitting.
+        labels_reliable = (
+            diar.enabled
+            and diar.overlap_ratio < 0.3
+            and diarization_consistent(speaker_stats([], transcript.words, word_speakers, {}))
+        )
+        punctuated = transcript_punctuated(transcript.words)
+        bounds = split_sentences(transcript, word_speakers, cfg, split_on_speakers=labels_reliable)
+        sentences = build_sentences(
+            transcript, word_speakers, bounds, scenes, audio, punctuated=punctuated
+        )
         face_map = map_speakers_to_tracks(visual.samples, diar.turns) if diar.turns else {}
         speakers = speaker_stats(sentences, transcript.words, word_speakers, face_map)
         structure = StructuredContext(
@@ -421,9 +461,7 @@ class StructureStage(Stage):
             speaker_runs=speaker_runs(word_speakers),
             speakers=speakers,
             topics=lexical_topics(sentences, cfg),
-            diarization_reliable=diar.enabled
-            and diar.overlap_ratio < 0.3
-            and diarization_consistent(speakers),
+            diarization_reliable=labels_reliable,
         )
         write_model(out_dir / STRUCTURE_FILE, structure)
         return {
@@ -434,4 +472,5 @@ class StructureStage(Stage):
             "main_speakers": len(main_speakers(speakers)),
             "speakers_with_face": sum(1 for s in structure.speakers if s.face_track is not None),
             "diarization_reliable": structure.diarization_reliable,
+            "punctuated": punctuated,
         }

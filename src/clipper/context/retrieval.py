@@ -159,7 +159,7 @@ class EvidenceIndex:
         if last.is_question:
             flags.append("ends_with_question")
         if not last.terminal:
-            flags.append("no_terminal_punctuation")
+            flags.append("ends_mid_sentence")
         if s_end < len(sents):
             nxt = sents[s_end]
             if (
@@ -209,7 +209,7 @@ def pre_expansion(flags: Sequence[str], step: int) -> tuple[int, int]:
                 "ends_with_question",
                 "continues_after",
                 "ends_inside_question",
-                "no_terminal_punctuation",
+                "ends_mid_sentence",
             )
         )
         else 0
