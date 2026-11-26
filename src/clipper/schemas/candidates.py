@@ -44,6 +44,7 @@ class CandidateFeatures(Model):
     topic_priority: float = 0.0
     duration_fit: float = 0.0
     dependency_risk: float = Field(default=0.0, description="Higher = more likely needs context")
+    replay_interest: float = Field(default=0.0, ge=0, le=1)
 
 
 class Candidate(Model):

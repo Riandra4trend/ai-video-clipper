@@ -100,7 +100,8 @@ def rank_clips(
     sents: Sequence[Sentence],
     scoring: ScoringConfig,
     duration_bounds: ClipDuration,
-    final_count: int,
+    final_count: int | None,
+    replay_weight: float = 0.0,
 ) -> list[RankedClip]:
     """Selected clips (by score), then backups, then rejected - ranks assigned in that order."""
     weights = {k: scoring.weights.get(k, 0.0) for k in CRITERIA}
@@ -119,7 +120,13 @@ def rank_clips(
         scores = blended_scores(v, cand, sents, scoring.llm_weight)
         codes = hard_rejections(v, cand, scores, sents, scoring, duration_bounds)
         prelim.append((scores.weighted(weights), v, scores, codes))
-    prelim.sort(key=lambda x: (-x[0], x[1].start))
+
+    def priority(item: tuple[float, Verification, CriterionScores, list[RejectionCode]]) -> float:
+        score, verif, _, _ = item
+        interest = cands[verif.candidate_id].features.replay_interest
+        return score + replay_weight * 10 * interest
+
+    prelim.sort(key=lambda x: (-priority(x), x[1].start))
 
     selected: list[Verification] = []
     ranked: list[RankedClip] = []
@@ -127,6 +134,9 @@ def rank_clips(
     rejected: list[RankedClip] = []
     for _, v, scores, codes in prelim:
         notes: list[str] = []
+        if replay_weight and cands[v.candidate_id].features.replay_interest:
+            interest = cands[v.candidate_id].features.replay_interest
+            notes.append(f"YouTube replay intensity: {interest:.0%} (relative)")
         max_sim = 0.0
         if not codes:
             for other in selected:
@@ -161,7 +171,7 @@ def rank_clips(
         )
         if codes:
             rejected.append(entry)
-        elif len(selected) < final_count:
+        elif final_count is None or len(selected) < final_count:
             selected.append(v)
             ranked.append(entry)
         else:
@@ -187,7 +197,7 @@ def rank_clips(
 
 class RankStage(Stage):
     name = "rank"
-    version = "4"
+    version = "5"
     scope = "job"
     deps = ("verify", "candidates", "discovery", "structure")
     description = "weighted ranking, hard rejections, dedup"
@@ -196,6 +206,7 @@ class RankStage(Stage):
         return {
             "scoring": ctx.cfg.scoring,
             "final_count": ctx.cfg.discovery.final_count,
+            "selection_mode": ctx.cfg.discovery.selection_mode,
             "clip_duration": ctx.cfg.profile.clip_duration,
         }
 
@@ -215,6 +226,7 @@ class RankStage(Stage):
             scoring,
             ctx.cfg.profile.clip_duration,
             ctx.cfg.discovery.final_count,
+            {"ai": 0.0, "mixed": 0.2, "replay": 0.5}[ctx.cfg.discovery.selection_mode],
         )
         funnel = {
             "windows": cand_set.windows_considered,

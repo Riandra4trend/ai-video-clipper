@@ -675,6 +675,22 @@ def add_clip(
 
 
 @app.command()
+def serve(
+    ctx: typer.Context,
+    port: Annotated[int, typer.Option(min=1024, max=65535, help="Local UI port")] = 8765,
+) -> None:
+    """Open the local browser UI: YouTube -> moments -> feedback -> downloads."""
+    import uvicorn
+
+    from clipper.web.api import create_app
+
+    state = _state(ctx)
+    cfg = load_config(state.config, None, state.overrides)
+    console.print(f"[bold]Clipper Studio[/]  http://127.0.0.1:{port}")
+    uvicorn.run(create_app(cfg), host="127.0.0.1", port=port, access_log=False)
+
+
+@app.command()
 def report(
     ctx: typer.Context,
     job: Annotated[str, typer.Argument()] = "latest",

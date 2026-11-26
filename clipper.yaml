@@ -1,0 +1,23 @@
+# Local macOS setup. Models, cache, jobs, and exports stay in this project.
+paths:
+  workspace: workspace
+  models_dir: workspace/models
+
+tools:
+  ffmpeg: /opt/homebrew/opt/ffmpeg-full/bin/ffmpeg
+  ffprobe: /opt/homebrew/opt/ffmpeg-full/bin/ffprobe
+
+reasoning:
+  backend: codex
+  codex:
+    executable: /Users/mrscraper54/.local/bin/codex
+    model: gpt-5.6-luna
+    reasoning_effort: medium
+
+asr:
+  device: cpu
+  compute_type: int8
+
+render:
+  export:
+    preset: veryfast

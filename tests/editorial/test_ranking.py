@@ -57,12 +57,31 @@ def _verif(cid: str, s0: int, s1: int, score: float, **kw: object) -> Verificati
     return Verification.model_validate(data)
 
 
-def _rank(verifs: list[Verification], scoring: ScoringConfig | None = None, count: int = 5):
+def _rank(verifs: list[Verification], scoring: ScoringConfig | None = None, count: int | None = 5):
     index = make_index(LINES)
     cands = {
         v.candidate_id: _cand(v.candidate_id, v.sentence_start, v.sentence_end) for v in verifs
     }
     return rank_clips(verifs, [], cands, index.sentences, scoring or ScoringConfig(), BOUNDS, count)
+
+
+def test_no_output_limit_selects_all_qualified_distinct_moments() -> None:
+    ranked = _rank([_verif("c1", 0, 5, 9), _verif("c2", 20, 25, 8)], count=None)
+    assert [r.status for r in ranked] == ["selected", "selected"]
+
+
+def test_replay_prioritizes_interest_without_bypassing_quality_rules() -> None:
+    index = make_index(LINES)
+    a, b = _verif("a", 0, 5, 9), _verif("b", 20, 25, 8)
+    cands = {
+        v.candidate_id: _cand(v.candidate_id, v.sentence_start, v.sentence_end) for v in [a, b]
+    }
+    cands["b"].features.replay_interest = 1
+    ranked = rank_clips([a, b], [], cands, index.sentences, ScoringConfig(), BOUNDS, 1, 0.5)
+    assert ranked[0].clip_id == "b" and ranked[0].status == "selected"
+    bad = b.model_copy(update={"misrepresentation_risk": 1})
+    ranked = rank_clips([a, bad], [], cands, index.sentences, ScoringConfig(), BOUNDS, None, 0.5)
+    assert next(r for r in ranked if r.clip_id == "b").status == "rejected"
 
 
 def test_duplicate_of_better_clip_is_rejected() -> None:

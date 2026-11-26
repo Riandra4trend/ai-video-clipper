@@ -139,6 +139,42 @@ Always run `python -m clipper …`; console-script `.exe` shims are blocked by S
 Models (Whisper, YuNet, MediaPipe, YAMNet, sherpa-onnx) download on first use into
 `%LOCALAPPDATA%\clipper\models` (override with `paths.models_dir` or `CLIPPER_CACHE_DIR`).
 
+## Local browser studio
+
+Run the browser UI from the project directory with the project's Python environment:
+
+```bash
+# macOS / Linux
+.venv/bin/python -m clipper serve
+
+# Windows
+.venv\Scripts\python.exe -m clipper serve
+```
+
+Open **http://127.0.0.1:8765**. Paste a single YouTube video link, choose AI moments,
+most replayed, or both, and select vertical, horizontal, or both output formats. The optional
+five-minute test processes only the beginning of the video. Processing is queued locally;
+refreshing or closing the browser does not stop the server's worker. Keep the server running.
+Interrupted work can be resumed from the UI using cached pipeline stages.
+If an agent sandbox prevents the reasoning CLI from opening its runtime database or local
+app-server connection, start the studio from a normal terminal or grant that server process
+the required runtime permissions. Resuming then reuses the completed analysis.
+
+The studio returns all distinct moments that pass the editorial quality rules, rather than a
+fixed six-clip target. Replay intensity is used only when YouTube provides it; otherwise the UI
+explains the fallback to AI analysis. A replay signal never overrides context or fidelity rules.
+Existing CLI jobs are visible, and manually selected clips are explicitly labeled.
+
+Preview a clip, rate it from one to five stars, optionally add a comment, and download its MP4.
+Ratings remain editable and persist in `workspace/studio.sqlite3`. Balanced examples of past
+positive and negative feedback are included in **subsequent jobs' editorial prompts**. This is
+preference guidance, not weight fine-tuning, and does not retrospectively rerank existing jobs.
+Video media, models, and rendered exports remain in the existing local workspace.
+
+The server binds only to loopback, rejects cross-origin writes, and serves clip files only from
+the corresponding job's exports. Its API contract is available at `/openapi.json`.
+Use `--port 8766` if the default port is already occupied.
+
 ## Quick start
 
 ```powershell

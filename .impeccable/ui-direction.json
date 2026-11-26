@@ -1,0 +1,230 @@
+{
+  "title": "Pilih tampilan studio klip",
+  "question": "Alurnya tetap sama: link YouTube, momen, feedback, download. Pilih susunan yang paling enak buat lo.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Studio festival",
+      "kicker": "THE ROLL",
+      "lineage": "Program festival film independen",
+      "thesis": "Preview besar, daftar momen di samping, feedback langsung di bawah klip.",
+      "palette": [
+        "#172137",
+        "#f4c84b",
+        "#ffffff",
+        "#edf0f5"
+      ],
+      "materials": [
+        "bidang tinta navy",
+        "ruang putih bersih",
+        "sans rapat"
+      ],
+      "viewport": "Navigasi navy di kiri; input YouTube di atas; preview dan daftar momen memenuhi area kerja.",
+      "risk": "Lebih fokus meninjau satu klip daripada membandingkan banyak klip sekaligus.",
+      "raised": [
+        {
+          "from": "Referensi cetak",
+          "raise": "Label dan alasan pemilihan punya hierarki yang tetap jelas."
+        },
+        {
+          "from": "Spesimen huruf",
+          "raise": "Ruang kosong mempertegas video dan aksi utama."
+        },
+        {
+          "from": "Peta orienteering",
+          "raise": "Bingkai saffron menandai klip yang sedang ditinjau."
+        }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html",
+      "comp": ".impeccable/mocks/decision/assigned.webp"
+    },
+    {
+      "id": "library",
+      "kind": "pick",
+      "label": "Perpustakaan klip",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Contact sheet perpustakaan film",
+      "thesis": "Semua klip dalam satu grid untuk browsing dan rating cepat.",
+      "palette": [
+        "#ffffff",
+        "#1c2532",
+        "#255ceb",
+        "#edf2ff"
+      ],
+      "materials": [
+        "grid contact sheet",
+        "bidang putih",
+        "sans netral"
+      ],
+      "viewport": "Sidebar ringan, input di atas, grid klip di area utama, feedback di tiap klip.",
+      "risk": "Sangat familier; tampilannya dekat dengan aplikasi perpustakaan media lain.",
+      "html": ".impeccable/mocks/decision/library.html",
+      "comp": ".impeccable/mocks/decision/library.webp"
+    },
+    {
+      "id": "transit",
+      "kind": "challenger",
+      "catalogId": "wayfinding-cartography-signage-midnight-transit-diagram",
+      "label": "Alur berwarna",
+      "verdict": "competitive",
+      "lineage": "Wayfinding metropolitan",
+      "thesis": "Status proses berwarna, lalu daftar klip dengan preview lebar.",
+      "palette": [
+        "#102447",
+        "#f8fbff",
+        "#e0514d",
+        "#f6bd45",
+        "#2f9569"
+      ],
+      "materials": [
+        "navy enamel",
+        "label humanis",
+        "warna status terarah"
+      ],
+      "viewport": "Topbar navy; input dan status di kiri; preview dan daftar momen di kanan.",
+      "case": "Jelas untuk mengikuti pekerjaan panjang, tetapi lebih padat daripada studio preview.",
+      "risk": "Warna hanya boleh mengkomunikasikan status; bukan ornamen tambahan.",
+      "html": ".impeccable/mocks/decision/transit.html",
+      "comp": ".impeccable/mocks/decision/transit.webp",
+      "board": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-midnight-transit-diagram.webp",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-midnight-transit-diagram-hero.webp"
+    },
+    {
+      "id": "reference",
+      "kind": "challenger",
+      "catalogId": "rw-centre-rail-reference-setting",
+      "label": "Referensi cetak",
+      "verdict": "declined",
+      "thesis": "Diuji sebagai sistem visual untuk studio klip.",
+      "palette": [
+        "#181b21",
+        "#f5f2e9",
+        "#bd442c"
+      ],
+      "materials": [
+        "Ukuran teks dan anotasi"
+      ],
+      "viewport": "Kontrol web standar untuk link, preview, feedback, dan download.",
+      "case": "Dua kolom referensi mengganggu prioritas preview video.",
+      "kept": "Ketelitian label dan jarak antar informasi.",
+      "risk": "Dapat terasa seperti artefak asalnya, bukan aplikasi video.",
+      "hero": "https://impeccable.style/worlds/cards/rw-centre-rail-reference-setting-hero.webp"
+    },
+    {
+      "id": "orienteering",
+      "kind": "challenger",
+      "catalogId": "notation-diagram-systems-orienteering-map",
+      "label": "Peta orienteering",
+      "verdict": "declined",
+      "thesis": "Diuji sebagai sistem visual untuk studio klip.",
+      "palette": [
+        "#ffffff",
+        "#7b8846",
+        "#a66a45",
+        "#8b468d"
+      ],
+      "materials": [
+        "Legenda warna"
+      ],
+      "viewport": "Kontrol web standar untuk link, preview, feedback, dan download.",
+      "case": "Pemetaan spasial tidak membantu menonton dan memberi rating.",
+      "kept": "Satu penanda fokus yang tidak menutupi konten.",
+      "risk": "Dapat terasa seperti artefak asalnya, bukan aplikasi video.",
+      "hero": "https://impeccable.style/worlds/cards/notation-diagram-systems-orienteering-map-hero.webp"
+    },
+    {
+      "id": "wallet",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-jet-age-ticket-wallet",
+      "label": "Dompet tiket",
+      "verdict": "declined",
+      "thesis": "Diuji sebagai sistem visual untuk studio klip.",
+      "palette": [
+        "#172137",
+        "#c74838",
+        "#ffffff"
+      ],
+      "materials": [
+        "Bidang kupon resmi"
+      ],
+      "viewport": "Kontrol web standar untuk link, preview, feedback, dan download.",
+      "case": "Urutan kupon terlalu linear untuk meninjau klip bebas.",
+      "kept": "Status yang tetap terlihat setelah aksi selesai.",
+      "risk": "Dapat terasa seperti artefak asalnya, bukan aplikasi video.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet-hero.webp"
+    },
+    {
+      "id": "monochrome",
+      "kind": "challenger",
+      "catalogId": "digital-design-canon-monochrome-product-marketing",
+      "label": "Produk monokrom",
+      "verdict": "declined",
+      "thesis": "Diuji sebagai sistem visual untuk studio klip.",
+      "palette": [
+        "#f8f9fa",
+        "#18202b",
+        "#3565d6"
+      ],
+      "materials": [
+        "Grid monokrom"
+      ],
+      "viewport": "Kontrol web standar untuk link, preview, feedback, dan download.",
+      "case": "Susunan klaim dan bukti tidak cocok untuk area kerja.",
+      "kept": "Setiap tindakan utama mendapat ruang yang jelas.",
+      "risk": "Dapat terasa seperti artefak asalnya, bukan aplikasi video.",
+      "hero": "https://impeccable.style/worlds/cards/digital-design-canon-monochrome-product-marketing-hero.webp"
+    },
+    {
+      "id": "specimen",
+      "kind": "challenger",
+      "catalogId": "variable-font-specimen",
+      "label": "Spesimen huruf",
+      "verdict": "declined",
+      "thesis": "Diuji sebagai sistem visual untuk studio klip.",
+      "palette": [
+        "#f8f8f5",
+        "#16191e",
+        "#b74a37"
+      ],
+      "materials": [
+        "Skala huruf"
+      ],
+      "viewport": "Kontrol web standar untuk link, preview, feedback, dan download.",
+      "case": "Demonstrasi tipografi tidak memperjelas seleksi momen.",
+      "kept": "Hierarki kuat tanpa menambah panel yang tidak perlu.",
+      "risk": "Dapat terasa seperti artefak asalnya, bukan aplikasi video.",
+      "hero": "https://impeccable.style/worlds/cards/variable-font-specimen-hero.webp"
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "code",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "Studio standar",
+    "thesis": "Workspace media yang sangat familier dan langsung terbaca.",
+    "palette": [
+      "#f8fafc",
+      "#1f2937",
+      "#2563eb"
+    ],
+    "materials": [
+      "permukaan netral",
+      "grid aplikasi"
+    ],
+    "viewport": "Input link di atas dan hasil klip berurutan di bawahnya.",
+    "risk": "Sengaja mengikuti pola umum kategori ini.",
+    "html": ".impeccable/mocks/decision/canon.html",
+    "comp": ".impeccable/mocks/decision/canon.webp"
+  },
+  "steer": true
+}

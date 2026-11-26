@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172137">
+  <meta name="description" content="Studio lokal untuk menemukan, menilai, dan mengunduh momen terbaik dari video YouTube.">
+  <title>Clipper — Studio klip</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/styles.css?v=43c78fd9e6a9">
+  <script src="/static/app.js?v=ee16864f9aca" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Langsung ke studio</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigasi studio">
+      <a class="brand" href="/" aria-label="Clipper, beranda studio">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 3H3v8m18-8h8v8M3 21v8h8m18-8v8h-8"/><path d="m13 10 9 6-9 6Z"/></svg>
+        <span>clipper<span class="brand-period">.</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Tampilan klip">
+        <button id="studio-filter" type="button" class="nav-item active" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#film"/></svg>Studio klip</button>
+        <button id="rated-filter" type="button" class="nav-item" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#star"/></svg>Klip dinilai</button>
+      </nav>
+      <section class="history" aria-labelledby="history-heading">
+        <h2 id="history-heading">Video kamu</h2>
+        <div id="run-list" class="run-list"><p class="sidebar-note">Memuat video…</p></div>
+      </section>
+      <div class="taste-note">
+        <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#star"/></svg>
+        <p><strong id="feedback-count">Selera kamu, makin terbaca.</strong><span id="feedback-note">Rating jadi referensi untuk pemilihan momen berikutnya.</span></p>
+      </div>
+      <div class="local-note"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#shield"/></svg>Tersimpan di perangkat ini</div>
+    </aside>
+
+    <main id="workspace" class="workspace">
+      <header class="workspace-header">
+        <div><h1>Studio klip</h1><p>Video panjang. Ambil momen yang kena.</p></div>
+        <span class="local-label"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#shield"/></svg>Studio lokal</span>
+      </header>
+
+      <section class="source-panel" aria-label="Buat klip dari YouTube">
+        <form id="source-form">
+          <label for="youtube-link" class="field-label">Mulai dari link YouTube</label>
+          <div class="source-row">
+            <div class="url-field"><svg class="icon youtube-icon" aria-hidden="true"><use href="/static/icons.svg#youtube"/></svg><input id="youtube-link" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" required maxlength="1000" placeholder="Tempel link video YouTube di sini" aria-describedby="mode-help"></div>
+            <button id="create-button" class="button primary" type="submit"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#spark"/></svg><span>Temukan momen</span></button>
+          </div>
+          <div class="source-options">
+            <fieldset class="selection-modes"><legend class="sr-only">Cara memilih momen</legend>
+              <label><input type="radio" name="selection" value="ai"><span>Momen terbaik</span></label>
+              <label><input type="radio" name="selection" value="replay"><span>Most replayed</span></label>
+              <label><input type="radio" name="selection" value="mixed" checked><span>Gabungan</span></label>
+            </fieldset>
+            <div class="output-options">
+              <div class="select-wrap"><label class="sr-only" for="output-format">Format hasil</label><select id="output-format" name="aspect"><option value="vertical">Vertikal 9:16</option><option value="horizontal">Horizontal 16:9</option><option value="both">Kedua format</option></select><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#chevron"/></svg></div>
+              <label class="sample-option"><input id="sample-option" type="checkbox">Tes 5 menit</label>
+            </div>
+          </div>
+          <p id="mode-help" class="form-help">AI mencari momen kuat, dibantu sinyal replay saat tersedia. Jumlah klip mengikuti kualitasnya.</p>
+          <p id="source-error" class="inline-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <div id="connection-notice" class="notice warning" role="alert" hidden><span id="connection-message"></span><button id="reconnect-button" class="text-button" type="button">Coba lagi</button></div>
+      <section id="processing-panel" class="processing-panel" aria-label="Status pemrosesan" hidden>
+        <div class="processing-top"><div><strong id="process-title">Menyiapkan video</strong><p id="process-stage" aria-live="polite">Menunggu giliran</p></div><button id="resume-button" class="button secondary compact" type="button" hidden><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#refresh"/></svg>Lanjutkan proses</button></div>
+        <progress id="process-progress" max="1" value="0" aria-label="Tahap pemrosesan selesai"></progress>
+        <p id="process-error" class="inline-error" role="alert" hidden></p>
+      </section>
+
+      <section class="results" aria-labelledby="results-title">
+        <div class="results-header"><div class="result-heading"><h2 id="results-title">Momen pilihan kamu</h2><p id="results-meta">Preview, nilai, lalu bawa pulang klipnya.</p></div><span id="result-status" class="status-label" hidden></span></div>
+        <div class="mobile-video-picker"><label for="mobile-run">Pilih video</label><div class="select-wrap"><select id="mobile-run"><option value="">Belum ada video</option></select><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#chevron"/></svg></div></div>
+        <p id="run-notice" class="notice" hidden></p>
+
+        <div id="review-grid" class="review-grid" hidden>
+          <section class="viewer" aria-labelledby="clip-title">
+            <div class="video-frame"><video id="clip-video" controls playsinline preload="metadata" aria-label="Preview klip pilihan"></video></div>
+            <div class="viewer-toolbar"><div id="aspect-tabs" class="aspect-tabs" role="group" aria-label="Format preview"></div><a id="download-button" class="button primary compact" download><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#download"/></svg>Unduh MP4</a></div>
+            <div class="clip-information"><div class="clip-title-row"><h3 id="clip-title"></h3><span id="clip-origin" class="origin-badge"></span></div><p id="clip-meta" class="clip-meta"></p><p id="clip-qa" class="qa-warning" hidden></p><details class="clip-evidence"><summary>Kenapa momen ini?</summary><ul id="clip-reasons"></ul></details></div>
+          </section>
+
+          <aside id="moment-list-panel" class="moments-pane" aria-labelledby="moments-heading">
+            <div class="pane-heading"><h3 id="moments-heading">Daftar momen</h3><span id="clip-count" class="count-label">0</span></div>
+            <div class="search-field"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#search"/></svg><input id="clip-search" type="search" placeholder="Cari momen…" aria-label="Cari momen dalam video"></div>
+            <ul id="clip-list" class="clip-list"></ul>
+            <p id="clip-list-empty" class="muted" hidden>Tidak ada momen yang cocok.</p>
+            <section id="replay-panel" class="replay-panel" aria-labelledby="replay-heading" hidden><h4 id="replay-heading">Minat penonton</h4><svg id="replay-chart" viewBox="0 0 500 72" role="img" aria-label="Intensitas replay relatif dari YouTube"></svg><div class="chart-labels"><span>0:00</span><span id="replay-duration"></span></div><p>Sinyal replay YouTube. Bukan jumlah penonton.</p></section>
+            <p class="list-footnote">Hanya momen yang lolos seleksi. Tanpa mengejar jumlah tertentu.</p>
+          </aside>
+
+          <section class="feedback-panel" aria-labelledby="feedback-heading">
+            <form id="feedback-form">
+              <div class="feedback-heading"><div><h3 id="feedback-heading">Momennya kena?</h3><p>Rating lo jadi referensi untuk video berikutnya.</p></div><svg class="icon feedback-mark" aria-hidden="true"><use href="/static/icons.svg#star"/></svg></div>
+              <fieldset id="rating-group" class="rating-group"><legend class="sr-only">Rating momen, 1 sampai 5 bintang</legend>
+                <label class="star-choice"><input type="radio" name="stars" value="1" required><svg aria-hidden="true"><use href="/static/icons.svg#star"/></svg><span class="sr-only">1 bintang</span></label>
+                <label class="star-choice"><input type="radio" name="stars" value="2"><svg aria-hidden="true"><use href="/static/icons.svg#star"/></svg><span class="sr-only">2 bintang</span></label>
+                <label class="star-choice"><input type="radio" name="stars" value="3"><svg aria-hidden="true"><use href="/static/icons.svg#star"/></svg><span class="sr-only">3 bintang</span></label>
+                <label class="star-choice"><input type="radio" name="stars" value="4"><svg aria-hidden="true"><use href="/static/icons.svg#star"/></svg><span class="sr-only">4 bintang</span></label>
+                <label class="star-choice"><input type="radio" name="stars" value="5"><svg aria-hidden="true"><use href="/static/icons.svg#star"/></svg><span class="sr-only">5 bintang</span></label>
+                <span id="rating-label" class="rating-label">Belum dinilai</span>
+              </fieldset>
+              <label class="comment-label" for="feedback-comment">Catatan <span>(opsional)</span></label>
+              <textarea id="feedback-comment" rows="2" maxlength="2000" placeholder="Misalnya: punchline oke, tapi awalnya terlalu panjang."></textarea>
+              <div class="feedback-actions"><button id="save-feedback" class="button secondary compact" type="submit">Simpan feedback</button><span id="feedback-status" aria-live="polite"></span></div>
+              <p id="feedback-error" class="inline-error" role="alert" hidden></p>
+            </form>
+          </section>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#film"/></svg><h3 id="empty-title">Satu link, banyak kemungkinan.</h3><p id="empty-description">Tempel video YouTube di atas. Momen yang sudah selesai akan muncul di sini.</p><button id="empty-action" class="button secondary compact" type="button">Tempel link video</button></div>
+        <div id="initial-loading" class="initial-loading" role="status">Memuat studio kamu…</div>
+      </section>
+      <footer class="workspace-footer">Klip otomatis tetap perlu ditonton ulang. Selera yang bagus terbentuk dari feedback yang jujur.</footer>
+    </main>
+  </div>
+  <noscript>Aktifkan JavaScript untuk menggunakan studio klip lokal ini.</noscript>
+</body>
+</html>

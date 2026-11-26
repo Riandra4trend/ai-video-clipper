@@ -19,6 +19,7 @@ import numpy as np
 from clipper.context.retrieval import EvidenceIndex
 from clipper.context.text import content_tokens, hook_cue_score
 from clipper.editorial.common import EVIDENCE_DEPS, load_index, profile_slice
+from clipper.media.replay import clean_heatmap, replay_interest
 from clipper.pipeline.stage import RunContext, Stage, StageOutput
 from clipper.schemas.candidates import Candidate, CandidateFeatures, CandidateSet
 from clipper.schemas.common import iou
@@ -351,7 +352,7 @@ def select_diverse(
 
 class CandidatesStage(Stage):
     name = "candidates"
-    version = "3"
+    version = "4"
     scope = "job"
     deps = EVIDENCE_DEPS
     description = "local heuristic prefilter"
@@ -359,6 +360,8 @@ class CandidatesStage(Stage):
     def config_slice(self, ctx: RunContext) -> Any:
         return {
             "prefilter_count": ctx.cfg.discovery.prefilter_count,
+            "selection_mode": ctx.cfg.discovery.selection_mode,
+            "replay": clean_heatmap(ctx.source.user_metadata.get("replay_heatmap")),
             "profile": profile_slice(
                 ctx.cfg.profile, "clip_duration", "topics_prioritize", "topics_avoid"
             ),
@@ -377,12 +380,22 @@ class CandidatesStage(Stage):
             origins.setdefault((s0, s1), set()).add(origin)
         scored: list[tuple[float, int, int, list[str]]] = []
         feats: dict[tuple[int, int], CandidateFeatures] = {}
+        replay = clean_heatmap(ctx.source.user_metadata.get("replay_heatmap"))
+        replay_weight = {"ai": 0.0, "mixed": 0.25, "replay": 0.65}[ctx.cfg.discovery.selection_mode]
         for s0, s1 in origins:
             f, flags = scorer.features(s0, s1)
+            interest = replay_interest(
+                replay, index.sentences[s0].start, index.sentences[s1 - 1].end
+            )
+            f = f.model_copy(update={"replay_interest": interest})
+            if interest >= 0.6 and replay_weight:
+                origins[(s0, s1)].add("youtube_replay")
             seeded = origins[(s0, s1)] - {"heuristic"}
             bonus = 0.05 if seeded else 0.0
             feats[(s0, s1)] = f
-            scored.append((scorer.score(f, flags) + bonus, s0, s1, flags))
+            scored.append(
+                (scorer.score(f, flags) + bonus + replay_weight * interest, s0, s1, flags)
+            )
         scored.sort(key=lambda x: (-x[0], x[1], x[2]))
         chosen = select_diverse(scored, index, ctx.cfg.discovery.prefilter_count)
         chosen.sort(key=lambda x: (x[1], x[2]))

@@ -5,6 +5,7 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 workspace/
+work/
 data/samples/
 *.egg-info/
 .env

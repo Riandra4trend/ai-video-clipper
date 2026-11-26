@@ -32,6 +32,8 @@ def render_candidate(index: EvidenceIndex, c: Candidate) -> str:
         f"=== {c.id} | {fmt_ts(c.start)}-{fmt_ts(c.end)} ({c.duration:.0f} s) | "
         f"origin: {', '.join(c.origin)} | flags: {', '.join(c.flags) or 'none'}"
     ]
+    if c.features.replay_interest:
+        parts.append(f"YouTube replay intensity: {c.features.replay_interest:.2f} (relative, 0-1)")
     if c.sentence_start > 0:
         prev = sents[c.sentence_start - 1]
         parts.append(f"before: [{prev.i}] {prev.text[:200]}")
@@ -105,7 +107,7 @@ def heuristic_discovery(cands: Sequence[Candidate], count: int) -> list[Discover
 
 class DiscoveryStage(Stage):
     name = "discovery"
-    version = "1"
+    version = "2"
     scope = "job"
     deps = ("candidates", *EVIDENCE_DEPS)
     description = "AI discovery: batched triage"

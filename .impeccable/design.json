@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T01:41:52.645351+00:00",
+  "title": "Design System: AI Video Clipper",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0169 264.80)",
+          "oklch(27% 0.0297 264.80)",
+          "oklch(39% 0.0393 264.80)",
+          "oklch(51% 0.0441 264.80)",
+          "oklch(63% 0.0431 264.80)",
+          "oklch(75% 0.0366 264.80)",
+          "oklch(87% 0.0257 264.80)",
+          "oklch(95% 0.0169 264.80)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0146 262.50)",
+          "oklch(27% 0.0257 262.50)",
+          "oklch(39% 0.0340 262.50)",
+          "oklch(51% 0.0381 262.50)",
+          "oklch(63% 0.0372 262.50)",
+          "oklch(75% 0.0316 262.50)",
+          "oklch(87% 0.0222 262.50)",
+          "oklch(95% 0.0146 262.50)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "tonalRamp": [
+          "oklch(15% 0.0028 260.73)",
+          "oklch(27% 0.0050 260.73)",
+          "oklch(39% 0.0066 260.73)",
+          "oklch(51% 0.0074 260.73)",
+          "oklch(63% 0.0072 260.73)",
+          "oklch(75% 0.0061 260.73)",
+          "oklch(87% 0.0043 260.73)",
+          "oklch(95% 0.0028 260.73)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(27% 0.0000 89.88)",
+          "oklch(39% 0.0000 89.88)",
+          "oklch(51% 0.0000 89.88)",
+          "oklch(63% 0.0000 89.88)",
+          "oklch(75% 0.0000 89.88)",
+          "oklch(87% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "tonalRamp": [
+          "oklch(15% 0.0046 259.82)",
+          "oklch(27% 0.0081 259.82)",
+          "oklch(39% 0.0108 259.82)",
+          "oklch(51% 0.0121 259.82)",
+          "oklch(63% 0.0118 259.82)",
+          "oklch(75% 0.0100 259.82)",
+          "oklch(87% 0.0070 259.82)",
+          "oklch(95% 0.0046 259.82)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0559 89.12)",
+          "oklch(27% 0.0983 89.12)",
+          "oklch(39% 0.1302 89.12)",
+          "oklch(51% 0.1458 89.12)",
+          "oklch(63% 0.1426 89.12)",
+          "oklch(75% 0.1211 89.12)",
+          "oklch(87% 0.0850 89.12)",
+          "oklch(95% 0.0559 89.12)"
+        ]
+      },
+      "accent-wash": {
+        "role": "primary",
+        "displayName": "Accent Wash",
+        "tonalRamp": [
+          "oklch(15% 0.0138 93.34)",
+          "oklch(27% 0.0243 93.34)",
+          "oklch(39% 0.0321 93.34)",
+          "oklch(51% 0.0360 93.34)",
+          "oklch(63% 0.0352 93.34)",
+          "oklch(75% 0.0299 93.34)",
+          "oklch(87% 0.0210 93.34)",
+          "oklch(95% 0.0138 93.34)"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus",
+        "tonalRamp": [
+          "oklch(15% 0.0653 261.67)",
+          "oklch(27% 0.1149 261.67)",
+          "oklch(39% 0.1521 261.67)",
+          "oklch(51% 0.1704 261.67)",
+          "oklch(63% 0.1667 261.67)",
+          "oklch(75% 0.1416 261.67)",
+          "oklch(87% 0.0994 261.67)",
+          "oklch(95% 0.0653 261.67)"
+        ]
+      },
+      "success": {
+        "role": "neutral",
+        "displayName": "Success",
+        "tonalRamp": [
+          "oklch(15% 0.0337 161.76)",
+          "oklch(27% 0.0593 161.76)",
+          "oklch(39% 0.0785 161.76)",
+          "oklch(51% 0.0879 161.76)",
+          "oklch(63% 0.0860 161.76)",
+          "oklch(75% 0.0730 161.76)",
+          "oklch(87% 0.0513 161.76)",
+          "oklch(95% 0.0337 161.76)"
+        ]
+      },
+      "danger": {
+        "role": "neutral",
+        "displayName": "Danger",
+        "tonalRamp": [
+          "oklch(15% 0.0581 22.61)",
+          "oklch(27% 0.1023 22.61)",
+          "oklch(39% 0.1354 22.61)",
+          "oklch(51% 0.1516 22.61)",
+          "oklch(63% 0.1483 22.61)",
+          "oklch(75% 0.1260 22.61)",
+          "oklch(87% 0.0884 22.61)",
+          "oklch(95% 0.0581 22.61)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Accent Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0586 88.21)",
+          "oklch(27% 0.1031 88.21)",
+          "oklch(39% 0.1365 88.21)",
+          "oklch(51% 0.1530 88.21)",
+          "oklch(63% 0.1496 88.21)",
+          "oklch(75% 0.1270 88.21)",
+          "oklch(87% 0.0892 88.21)",
+          "oklch(95% 0.0586 88.21)"
+        ]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Field Border",
+        "tonalRamp": [
+          "oklch(15% 0.0088 260.72)",
+          "oklch(27% 0.0156 260.72)",
+          "oklch(39% 0.0206 260.72)",
+          "oklch(51% 0.0231 260.72)",
+          "oklch(63% 0.0226 260.72)",
+          "oklch(75% 0.0192 260.72)",
+          "oklch(87% 0.0135 260.72)",
+          "oklch(95% 0.0088 260.72)"
+        ]
+      },
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "Surface Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0017 258.32)",
+          "oklch(27% 0.0030 258.32)",
+          "oklch(39% 0.0040 258.32)",
+          "oklch(51% 0.0045 258.32)",
+          "oklch(63% 0.0044 258.32)",
+          "oklch(75% 0.0037 258.32)",
+          "oklch(87% 0.0026 258.32)",
+          "oklch(95% 0.0017 258.32)"
+        ]
+      },
+      "nav-hover": {
+        "role": "neutral",
+        "displayName": "Nav Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0176 263.57)",
+          "oklch(27% 0.0310 263.57)",
+          "oklch(39% 0.0411 263.57)",
+          "oklch(51% 0.0460 263.57)",
+          "oklch(63% 0.0450 263.57)",
+          "oklch(75% 0.0382 263.57)",
+          "oklch(87% 0.0268 263.57)",
+          "oklch(95% 0.0176 263.57)"
+        ]
+      },
+      "nav-active": {
+        "role": "neutral",
+        "displayName": "Nav Active",
+        "tonalRamp": [
+          "oklch(15% 0.0175 263.60)",
+          "oklch(27% 0.0308 263.60)",
+          "oklch(39% 0.0408 263.60)",
+          "oklch(51% 0.0457 263.60)",
+          "oklch(63% 0.0447 263.60)",
+          "oklch(75% 0.0380 263.60)",
+          "oklch(87% 0.0267 263.60)",
+          "oklch(95% 0.0175 263.60)"
+        ]
+      },
+      "nav-text": {
+        "role": "neutral",
+        "displayName": "Nav Text",
+        "tonalRamp": [
+          "oklch(15% 0.0121 263.49)",
+          "oklch(27% 0.0213 263.49)",
+          "oklch(39% 0.0282 263.49)",
+          "oklch(51% 0.0316 263.49)",
+          "oklch(63% 0.0309 263.49)",
+          "oklch(75% 0.0263 263.49)",
+          "oklch(87% 0.0184 263.49)",
+          "oklch(95% 0.0121 263.49)"
+        ]
+      },
+      "selected-border": {
+        "role": "primary",
+        "displayName": "Selected Border",
+        "tonalRamp": [
+          "oklch(15% 0.0505 86.37)",
+          "oklch(27% 0.0890 86.37)",
+          "oklch(39% 0.1177 86.37)",
+          "oklch(51% 0.1319 86.37)",
+          "oklch(63% 0.1290 86.37)",
+          "oklch(75% 0.1096 86.37)",
+          "oklch(87% 0.0769 86.37)",
+          "oklch(95% 0.0505 86.37)"
+        ]
+      },
+      "selected-wash": {
+        "role": "primary",
+        "displayName": "Selected Wash",
+        "tonalRamp": [
+          "oklch(15% 0.0087 93.32)",
+          "oklch(27% 0.0153 93.32)",
+          "oklch(39% 0.0203 93.32)",
+          "oklch(51% 0.0228 93.32)",
+          "oklch(63% 0.0223 93.32)",
+          "oklch(75% 0.0189 93.32)",
+          "oklch(87% 0.0133 93.32)",
+          "oklch(95% 0.0087 93.32)"
+        ]
+      },
+      "success-wash": {
+        "role": "neutral",
+        "displayName": "Success Wash",
+        "tonalRamp": [
+          "oklch(15% 0.0060 160.61)",
+          "oklch(27% 0.0106 160.61)",
+          "oklch(39% 0.0140 160.61)",
+          "oklch(51% 0.0157 160.61)",
+          "oklch(63% 0.0154 160.61)",
+          "oklch(75% 0.0130 160.61)",
+          "oklch(87% 0.0092 160.61)",
+          "oklch(95% 0.0060 160.61)"
+        ]
+      },
+      "pending-wash": {
+        "role": "neutral",
+        "displayName": "Pending Wash",
+        "tonalRamp": [
+          "oklch(15% 0.0201 90.62)",
+          "oklch(27% 0.0353 90.62)",
+          "oklch(39% 0.0468 90.62)",
+          "oklch(51% 0.0524 90.62)",
+          "oklch(63% 0.0512 90.62)",
+          "oklch(75% 0.0435 90.62)",
+          "oklch(87% 0.0305 90.62)",
+          "oklch(95% 0.0201 90.62)"
+        ]
+      },
+      "pending-text": {
+        "role": "neutral",
+        "displayName": "Pending Text",
+        "tonalRamp": [
+          "oklch(15% 0.0338 82.54)",
+          "oklch(27% 0.0595 82.54)",
+          "oklch(39% 0.0787 82.54)",
+          "oklch(51% 0.0882 82.54)",
+          "oklch(63% 0.0863 82.54)",
+          "oklch(75% 0.0733 82.54)",
+          "oklch(87% 0.0514 82.54)",
+          "oklch(95% 0.0338 82.54)"
+        ]
+      },
+      "signal-gold": {
+        "role": "neutral",
+        "displayName": "Signal Gold",
+        "tonalRamp": [
+          "oklch(15% 0.0507 85.02)",
+          "oklch(27% 0.0893 85.02)",
+          "oklch(39% 0.1182 85.02)",
+          "oklch(51% 0.1324 85.02)",
+          "oklch(63% 0.1295 85.02)",
+          "oklch(75% 0.1100 85.02)",
+          "oklch(87% 0.0772 85.02)",
+          "oklch(95% 0.0507 85.02)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Workspace title."
+      },
+      "headline-mobile": {
+        "displayName": "Headline Mobile",
+        "purpose": "Workspace title below 700px."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Result and feedback section headings."
+      },
+      "clip-title": {
+        "displayName": "Clip Title",
+        "purpose": "Selected clip title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Inherited app text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels."
+      },
+      "helper": {
+        "displayName": "Helper",
+        "purpose": "Form helper copy."
+      }
+    },
+    "shadows": [
+      {
+        "name": "checked-segment",
+        "value": "0 1px 3px #17213716",
+        "purpose": "White checked selection-mode segment only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Shared transform and viewer animation easing."
+      },
+      {
+        "name": "button-navigation",
+        "value": "180ms",
+        "purpose": "Button background and transform; navigation state."
+      },
+      {
+        "name": "moment-state",
+        "value": "200ms",
+        "purpose": "Moment background, border, and transform."
+      },
+      {
+        "name": "thumbnail",
+        "value": "250ms",
+        "purpose": "Moment image hover scale."
+      },
+      {
+        "name": "rating",
+        "value": "120ms",
+        "purpose": "Star fill and hover transform."
+      },
+      {
+        "name": "viewer-settle",
+        "value": "280ms",
+        "purpose": "Viewer clip-path and 3px settle on source change."
+      },
+      {
+        "name": "progress",
+        "value": "300ms",
+        "purpose": "Progress fill width transition."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-min",
+        "value": "1650px"
+      },
+      {
+        "name": "compact-desktop-max",
+        "value": "1200px"
+      },
+      {
+        "name": "top-navigation-max",
+        "value": "960px"
+      },
+      {
+        "name": "stacked-review-max",
+        "value": "700px"
+      },
+      {
+        "name": "narrow-navigation-max",
+        "value": "380px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Implemented create action.",
+      "html": "<button type=\"button\" class=\"ds-button-primary\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z\"/></svg>Temukan momen</button>",
+      "css": ".ds-button-primary{display:inline-flex;justify-content:center;align-items:center;gap:8px;border-radius:8px;padding:13px 19px;min-height:48px;border:0;text-decoration:none;white-space:nowrap;font-family:Manrope,sans-serif;font-size:14px;font-weight:750;line-height:1.5;cursor:pointer;transition:background .18s,transform .18s var(--ease,cubic-bezier(.16,1,.3,1));background:var(--accent,#f4c84b);color:var(--ink,#172137)}.ds-button-primary:hover{background:#edbd32;transform:translateY(-1px)}.ds-button-primary:active{transform:translateY(1px)}.ds-button-primary:focus-visible{outline:3px solid var(--focus,#245ac1);outline-offset:3px;}.ds-button-primary:disabled{cursor:wait;opacity:.55}.ds-icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none}}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Implemented compact save-feedback action; also used for recovery.",
+      "html": "<button type=\"button\" class=\"ds-button-secondary\">Simpan feedback</button>",
+      "css": ".ds-button-secondary{display:inline-flex;justify-content:center;align-items:center;gap:8px;border-radius:8px;padding:13px 19px;min-height:48px;border:0;text-decoration:none;white-space:nowrap;font-family:Manrope,sans-serif;font-size:14px;font-weight:750;line-height:1.5;cursor:pointer;transition:background .18s,transform .18s var(--ease,cubic-bezier(.16,1,.3,1));background:var(--surface,#fff);border:1px solid #b7c1d0;min-height:40px;padding:9px 13px;color:var(--ink,#172137)}.ds-button-secondary:hover{background:#f1f4f8;transform:translateY(-1px)}.ds-button-secondary:active{transform:translateY(1px)}.ds-button-secondary:focus-visible{outline:3px solid var(--focus,#245ac1);outline-offset:3px;}.ds-button-secondary:disabled{cursor:wait;opacity:.55}.ds-icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none}}"
+    },
+    {
+      "name": "YouTube URL field",
+      "kind": "input",
+      "refersTo": "url-field",
+      "description": "Labeled service input with wrapper focus.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-url\">Mulai dari link YouTube</label><div class=\"ds-url\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\" fill=\"#e52628\" stroke=\"none\"/><path d=\"m10 9 6 3-6 3Z\" fill=\"white\" stroke=\"none\"/></svg><input id=\"ds-url\" type=\"text\" inputmode=\"url\" required maxlength=\"1000\" placeholder=\"Tempel link video YouTube di sini\" autocomplete=\"off\" spellcheck=\"false\"></div>",
+      "css": ".ds-field-label{display:block;margin-bottom:10px;font-family:Manrope,sans-serif;font-size:14px;font-weight:700;color:var(--ink,#172137)}.ds-url{display:flex;align-items:center;gap:12px;padding:0 15px;border:1px solid var(--field-border,#bdc6d5);border-radius:8px;background:var(--surface,#fff)}.ds-url:focus-within{outline:2px solid var(--focus,#245ac1);outline-offset:2px}.ds-url input{font-family:Manrope,sans-serif;font-size:15px;line-height:1.55;min-width:0;width:100%;padding:13px 0;border:0;background:transparent;color:var(--ink,#172137);outline:0}.ds-url input::placeholder{color:#657185;opacity:1}.ds-icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.ds-url .ds-icon{width:24px;height:24px}@media(max-width:700px){.ds-url input{font-size:16px}}"
+    },
+    {
+      "name": "Primary filter navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Static preview of the two real filter states; click behavior belongs to app.js.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Tampilan klip\"><button type=\"button\" class=\"ds-nav-item\" aria-pressed=\"true\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4\"/></svg>Studio klip</button><button type=\"button\" class=\"ds-nav-item\" aria-pressed=\"false\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.9Z\"/></svg>Klip dinilai</button></nav>",
+      "css": ".ds-nav{display:grid;gap:6px;padding:16px;background:var(--ink,#172137)}.ds-nav-item{display:flex;align-items:center;gap:11px;text-align:left;min-height:46px;padding:11px 13px;border:0;border-radius:8px;background:none;color:#bbc6db;font-family:Manrope,sans-serif;font-size:14px;font-weight:650;line-height:1.55;cursor:pointer;transition:background .18s,color .18s}.ds-nav-item:hover{background:#253149;color:white}.ds-nav-item[aria-pressed=\"true\"]{background:var(--accent,#f4c84b);color:var(--ink,#172137)}.ds-nav-item:focus-visible{outline:3px solid var(--accent,#f4c84b);outline-offset:3px}.ds-icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}@media(prefers-reduced-motion:reduce){.ds-nav-item{transition:none}}"
+    },
+    {
+      "name": "Selection mode radio segments",
+      "kind": "custom",
+      "refersTo": "selection-mode",
+      "description": "Native radios preserve checked state and keyboard behavior.",
+      "html": "<fieldset class=\"ds-modes\"><legend class=\"ds-sr\">Cara memilih momen</legend><label><input type=\"radio\" name=\"ds-selection\" value=\"ai\"><span>Momen terbaik</span></label><label><input type=\"radio\" name=\"ds-selection\" value=\"replay\"><span>Most replayed</span></label><label><input type=\"radio\" name=\"ds-selection\" value=\"mixed\" checked><span>Gabungan</span></label></fieldset>",
+      "css": ".ds-modes{display:inline-flex;align-items:center;padding:3px;gap:2px;border:0;margin:0;min-width:0;border-radius:8px;background:#eef1f6}.ds-modes label{position:relative;cursor:pointer}.ds-modes input{position:absolute;width:1px;height:1px;opacity:0}.ds-modes span{display:block;padding:7px 12px;border-radius:6px;font-family:Manrope,sans-serif;font-size:14px;line-height:1.55;color:#4f5b70;font-weight:650;white-space:nowrap}.ds-modes input:checked+span{color:var(--ink,#172137);background:white;box-shadow:0 1px 3px #17213716}.ds-modes input:focus-visible+span{outline:2px solid var(--focus,#245ac1);outline-offset:1px}.ds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(max-width:700px){.ds-modes span{padding:7px 8px}}"
+    },
+    {
+      "name": "Run status badges",
+      "kind": "chip",
+      "refersTo": "status-complete",
+      "description": "Complete and pending variants carry explicit status text.",
+      "html": "<span class=\"ds-status\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m5 12 4 4L19 6\"/></svg>Selesai</span> <span class=\"ds-status ds-pending\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>Diproses</span>",
+      "css": ".ds-status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:5px;background:#dfebe4;color:var(--success,#216b4c);font-family:Manrope,sans-serif;font-size:12px;line-height:1.55;font-weight:700;white-space:nowrap}.ds-pending{background:#fff1ca;color:#765816}.ds-icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.ds-status .ds-icon{width:14px;height:14px}"
+    },
+    {
+      "name": "Clip origin badges",
+      "kind": "chip",
+      "refersTo": "origin-manual",
+      "description": "Separate manual and AI provenance, independent of processing or rating.",
+      "html": "<span class=\"ds-origin\">Pilihan manual</span> <span class=\"ds-origin ds-ai\">Pilihan AI</span>",
+      "css": ".ds-origin{display:inline-block;border:1px solid #c5cfdf;color:#42516d;padding:3px 7px;border-radius:5px;font-family:Manrope,sans-serif;font-size:11px;line-height:1.55;font-weight:700;white-space:nowrap}.ds-ai{background:var(--accent-wash,#fff7dc);border-color:#dbc47d;color:#785b15}"
+    },
+    {
+      "name": "Selected moment card",
+      "kind": "card",
+      "refersTo": "moment-card-selected",
+      "description": "Selected button with real title and time; poster omitted to avoid an external media dependency.",
+      "html": "<button type=\"button\" class=\"ds-moment\" aria-pressed=\"true\"><strong class=\"ds-moment-title\">Aturan podcast: melanggar, baca DM random</strong><span class=\"ds-moment-meta\">2:49 · Manual</span></button>",
+      "css": ".ds-moment{display:block;width:100%;padding:9px;border:1px solid var(--line,#dbe0e8);border-radius:9px;text-align:left;font-family:Manrope,sans-serif;color:var(--ink,#172137);background:transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s var(--ease,cubic-bezier(.16,1,.3,1))}.ds-moment:hover{border-color:#aab6c9;transform:translateY(-1px)}.ds-moment[aria-pressed=\"true\"]{border:2px solid #c39825;padding:8px;background:#fffae9}.ds-moment:focus-visible{outline:3px solid var(--focus,#245ac1);outline-offset:3px;}.ds-moment-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.5;font-weight:750}.ds-moment-meta{display:block;margin-top:7px;color:var(--muted,#566278);font-size:11px;line-height:1.55;font-variant-numeric:tabular-nums}@media(prefers-reduced-motion:reduce){.ds-moment{transition:none}}"
+    },
+    {
+      "name": "Star rating radio group",
+      "kind": "custom",
+      "refersTo": "rating-choice",
+      "description": "Native radio sample; cumulative is-on fill and hover preview are app.js behavior.",
+      "html": "<fieldset class=\"ds-rating\"><legend class=\"ds-sr\">Rating momen, 1 sampai 5 bintang</legend><label class=\"ds-star ds-on\"><input type=\"radio\" name=\"ds-stars\" value=\"1\" required><svg class=\"ds-star-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.9Z\"/></svg><span class=\"ds-sr\">1 bintang</span></label><label class=\"ds-star ds-on\"><input type=\"radio\" name=\"ds-stars\" value=\"2\"><svg class=\"ds-star-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.9Z\"/></svg><span class=\"ds-sr\">2 bintang</span></label><label class=\"ds-star ds-on\"><input type=\"radio\" name=\"ds-stars\" value=\"3\" checked><svg class=\"ds-star-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.9Z\"/></svg><span class=\"ds-sr\">3 bintang</span></label><label class=\"ds-star\"><input type=\"radio\" name=\"ds-stars\" value=\"4\"><svg class=\"ds-star-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.9Z\"/></svg><span class=\"ds-sr\">4 bintang</span></label><label class=\"ds-star\"><input type=\"radio\" name=\"ds-stars\" value=\"5\"><svg class=\"ds-star-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.9Z\"/></svg><span class=\"ds-sr\">5 bintang</span></label></fieldset>",
+      "css": ".ds-rating{display:flex;align-items:center;gap:3px;flex-wrap:wrap;border:0;margin:0;padding:0}.ds-star{position:relative;padding:5px;width:43px;height:43px;display:grid;place-items:center;cursor:pointer;border-radius:6px}.ds-star input{position:absolute;width:1px;height:1px;opacity:0}.ds-star-svg{width:31px;height:31px;fill:#f0f2f6;stroke:#9ca7b8;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:fill .12s,transform .12s var(--ease,cubic-bezier(.16,1,.3,1))}.ds-on .ds-star-svg,.ds-star input:checked+.ds-star-svg{fill:var(--accent,#f4c84b);stroke:#94701b}.ds-star:hover .ds-star-svg{transform:scale(1.08)}.ds-star:has(input:focus-visible){outline:3px solid var(--focus,#245ac1);outline-offset:1px}.ds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(max-width:700px){.ds-rating{gap:0}.ds-star{width:40px}}@media(prefers-reduced-motion:reduce){.ds-star-svg{transition:none}}"
+    },
+    {
+      "name": "Feedback pane and comment field",
+      "kind": "card",
+      "refersTo": "feedback-panel",
+      "description": "Actual pane, heading, and optional textarea; no fabricated submit behavior.",
+      "html": "<section class=\"ds-feedback\" aria-labelledby=\"ds-feedback-heading\"><h3 id=\"ds-feedback-heading\">Momennya kena?</h3><p>Rating lo jadi referensi untuk video berikutnya.</p><label for=\"ds-comment\">Catatan <span>(opsional)</span></label><textarea id=\"ds-comment\" rows=\"2\" maxlength=\"2000\" placeholder=\"Misalnya: punchline oke, tapi awalnya terlalu panjang.\"></textarea></section>",
+      "css": ".ds-feedback{border:1px solid var(--line,#dbe0e8);background:var(--surface,#fff);border-radius:16px;padding:21px 23px;min-width:0;font-family:Manrope,sans-serif;color:var(--ink,#172137)}.ds-feedback h3{margin:0;font-size:19px;font-weight:750;line-height:1.55;letter-spacing:-.025em;text-wrap:balance}.ds-feedback p{margin:4px 0 17px;color:var(--muted,#566278);font-size:13px;line-height:1.55}.ds-feedback label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}.ds-feedback label span{color:var(--muted,#566278);font-weight:400}.ds-feedback textarea{resize:vertical;border:1px solid #bdc6d5;border-radius:8px;width:100%;max-width:100%;min-height:76px;padding:11px 12px;font-family:Manrope,sans-serif;color:var(--ink,#172137);font-size:14px;line-height:1.6}.ds-feedback textarea::placeholder{color:#657185;opacity:1}.ds-feedback textarea:focus-visible{outline:3px solid var(--focus,#245ac1);outline-offset:3px;}@media(max-width:700px){.ds-feedback{padding:20px 18px}.ds-feedback textarea{font-size:16px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Studio festival (provisional implementation language)",
+    "overview": "This is a record of the implemented local review interface, grounded in src/clipper/web/static/styles.css, index.html, and app.js, with desktop, tablet, and mobile review screenshots. Ink navy navigation, pale ground, white work panes, and saffron actions give real media the strongest visual presence. Compact Manrope typography keeps metadata and editable feedback close to the clip.\n\n“Studio festival” describes the reversible implementation assumption announced during the build. It is not a user-approved identity, an approved composition, or a commitment for unrelated future surfaces. The code-led Operate surface is the reference; no generated artwork establishes a broader brand.",
+    "keyCharacteristics": [
+      "Real video carries the imagery; preview media uses contain rather than cropping.",
+      "White work panes sit on a pale ground, beside navy navigation.",
+      "Saffron identifies primary actions and current navigation; selected moments use a gold border and pale wash.",
+      "Native inputs, radio groups, visible focus, and responsive review order remain part of the interface."
+    ],
+    "rules": [
+      {
+        "name": "The State Has a Label Rule",
+        "body": "Keep visual selection paired with native checked state or aria-pressed; retain textual origin and processing labels rather than relying on color.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do reuse the implemented color, type, corner, and spacing roles when extending this interface.",
+      "Do keep controls labeled, native radio semantics intact, and visible focus outside clipped regions.",
+      "Do retain manual versus AI origin text and show replay evidence only when data exists.",
+      "Do preserve the mobile order of preview, moments, then feedback.",
+      "Do provide reduced-motion treatment for introduced transitions."
+    ],
+    "donts": [
+      "Don't describe the provisional Studio festival direction as a user-approved brand.",
+      "Don't crop preview video to fill its frame; preserve the delivered aspect ratio.",
+      "Don't make rating or selection depend on color or pointer hover alone.",
+      "Don't introduce a display face, shadow scale, or decorative imagery as if it were extracted from this build."
+    ]
+  }
+}

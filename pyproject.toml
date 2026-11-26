@@ -10,6 +10,7 @@ dependencies = [
     # machine: ctranslate2 4.9.0, sherpa-onnx 2.0.1, numba 0.68.1 and mediapipe 1.2.0-1.2.3
     # are refused even as fresh downloads; the pinned releases load.
     "ctranslate2==4.8.3",
+    "fastapi>=0.165.0",
     "faster-whisper>=1.1.0",
     "librosa>=0.10.2",
     "mediapipe==1.1.1",
@@ -26,6 +27,7 @@ dependencies = [
     "typer>=0.15",
     # URL inputs; YouTube also needs a JavaScript runtime on PATH (Node.js >= 22 or Deno).
     # YouTube changes often: update with `uv lock --upgrade-package yt-dlp`.
+    "uvicorn>=0.54.0",
     "yt-dlp[default]>=2026.10.26",
 ]
 
@@ -60,6 +62,7 @@ dev = [
     "ruff>=0.8",
     "types-pyyaml>=6.0.12",
     "types-psutil>=6.0",
+    "httpx>=0.28.1",
 ]
 
 [tool.ruff]

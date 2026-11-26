@@ -13,6 +13,7 @@ from __future__ import annotations
 import logging
 import re
 import shutil
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,7 @@ from typing import Any
 from clipper.config import AppConfig
 from clipper.errors import ClipperError
 from clipper.media.ffmpeg import find_tools
+from clipper.media.replay import clean_heatmap
 
 log = logging.getLogger(__name__)
 
@@ -52,7 +54,13 @@ def js_runtimes(spec: str) -> dict[str, dict[str, str]] | None:
     return None
 
 
-def download_video(url: str, cfg: AppConfig) -> Download:
+def download_video(
+    url: str,
+    cfg: AppConfig,
+    *,
+    end_s: float | None = None,
+    on_progress: Callable[[dict[str, Any]], None] | None = None,
+) -> Download:
     """Download (or reuse) the single video behind ``url``."""
     import yt_dlp  # only needed for URL inputs
 
@@ -65,17 +73,22 @@ def download_video(url: str, cfg: AppConfig) -> Download:
         # re-encoding and decode fastest in every later stage.
         "format_sort": [f"res:{cfg.download.max_resolution}", "+codec:avc:m4a"],
         "merge_output_format": "mp4",
-        "outtmpl": str(out_dir / "%(title).80B [%(id)s].%(ext)s"),
+        "outtmpl": str(
+            out_dir
+            / ("%(title).80B [%(id)s]" + (f"-first-{end_s:g}s" if end_s else "") + ".%(ext)s")
+        ),
         "noplaylist": True,
         "overwrites": False,
         "ffmpeg_location": find_tools(cfg.tools).ffmpeg,
         "js_runtimes": js_runtimes(cfg.download.js_runtime),
         "logger": _Logger(),
-        "progress_hooks": [progress],
+        "progress_hooks": [progress, *([on_progress] if on_progress else [])],
         "noprogress": True,
         "retries": 10,
         "fragment_retries": 10,
     }
+    if end_s is not None:
+        opts["download_ranges"] = yt_dlp.utils.download_range_func(None, [(0, end_s)])
     log.info("download: resolving %s", url)
     try:
         with yt_dlp.YoutubeDL(opts) as ydl:
@@ -107,6 +120,7 @@ def video_metadata(info: dict[str, Any]) -> dict[str, Any]:
         "site": info.get("extractor_key"),
         "video_id": info.get("id"),
         "upload_date": info.get("upload_date"),
+        "replay_heatmap": clean_heatmap(info.get("heatmap")),
     }
     return {key: value for key, value in meta.items() if value}
 

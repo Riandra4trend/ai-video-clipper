@@ -148,7 +148,8 @@ class DiscoveryConfig(Model):
     prefilter_count: int = 40
     discovery_count: int = 18
     verify_count: int = 8
-    final_count: int = 6
+    final_count: int | None = Field(default=6, ge=1, description="None = all qualifying clips")
+    selection_mode: Literal["ai", "replay", "mixed"] = "ai"
     batch_size: int = 8
     context_before: int = 3
     context_after: int = 2
