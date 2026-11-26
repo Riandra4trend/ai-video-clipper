@@ -16,6 +16,7 @@ import numpy as np
 
 from clipper.assets import ensure_asset
 from clipper.config import AppConfig
+from clipper.context.structure import ends_sentence, transcript_punctuated
 from clipper.errors import ClipperError
 from clipper.media.ffmpeg import (
     Tools,
@@ -42,7 +43,7 @@ from clipper.schemas.transcript import Word
 
 log = logging.getLogger(__name__)
 
-QA_VERSION = "1"
+QA_VERSION = "2"  # 2: narrative check accepts pause-ended sentences in unpunctuated transcripts
 EDGE_GAP_S = 0.03
 """A word closer than this to a cut counts as cut (boundary checks)."""
 TAIL_S = 0.12
@@ -192,13 +193,20 @@ def cut_off_check(
     return _check("cut_off_speech", True, "tail is quiet", **measured)
 
 
-def narrative_check(clip: ClipEDL) -> QACheck:
+def narrative_check(clip: ClipEDL, transcript: Sequence[Word] | None = None) -> QACheck:
+    """Complete-sentence warning. The last word must close a sentence: punctuation, or a clear
+    pause after it when the transcript leaves sentence ends unpunctuated."""
     words = sorted(clip.words, key=lambda w: w.start)
     if not words:
         return _check("narrative", False, "clip has no words", severity="warning")
     issues = []
-    if not _TERMINAL.search(words[-1].text.strip()):
-        issues.append(f"ends mid-sentence ({words[-1].text!r} has no terminal punctuation)")
+    last = words[-1]
+    complete = bool(_TERMINAL.search(last.text.strip()))
+    if not complete and transcript:
+        k = next((k for k, w in enumerate(transcript) if w.i == last.source_word), None)
+        complete = k is not None and ends_sentence(transcript, k, transcript_punctuated(transcript))
+    if not complete:
+        issues.append(f"ends mid-sentence ({last.text!r} closes no sentence)")
     first = normalize_words(words[0].text)
     if first and first[0] in DANGLING:
         issues.append(f"starts with a dangling connector {words[0].text!r}")
@@ -359,21 +367,23 @@ def asr_check(qi: QAInputs, words: Sequence[SubtitleWord]) -> QACheck:
     if not qa.asr_verify:
         return _check("subtitles_unverifiable", True, "ASR verification disabled")
     transcriber = qi.transcriber
-    if transcriber is None:
-        try:
-            from clipper.asr.transcribe import quick_transcribe
+    model = qa.asr_verify_model
+    try:
+        from clipper.asr.transcribe import quick_transcribe, resolve_asr
 
-            transcriber = quick_transcribe
-        except ImportError as exc:
-            return _check(
-                "subtitles_unverifiable",
-                False,
-                f"ASR verification unavailable ({exc})",
-                severity="warning",
-            )
+        if model == "auto":  # as good as the transcription itself on this machine
+            model = resolve_asr(qi.cfg.asr.model, qi.cfg.asr.device).model
+        transcriber = transcriber or quick_transcribe
+    except ImportError as exc:
+        return _check(
+            "subtitles_unverifiable",
+            False,
+            f"ASR verification unavailable ({exc})",
+            severity="warning",
+        )
     try:
         heard = transcriber(
-            qi.video, model=qa.asr_verify_model, models_dir=qi.cfg.models_dir, language=qi.language
+            qi.video, model=model, models_dir=qi.cfg.models_dir, language=qi.language
         )
     except ClipperError as exc:
         return _check(
@@ -389,7 +399,7 @@ def asr_check(qi: QAInputs, words: Sequence[SubtitleWord]) -> QACheck:
         f"ASR re-check WER {wer:.1%} (max {qa.max_wer:.0%})"
         + ("" if ok else ": burned captions may not match the audio; needs human review"),
         wer=round(wer, 4),
-        model=qa.asr_verify_model,
+        model=model,
         heard=heard[:500],
     )
 
@@ -638,7 +648,7 @@ def run_checks(qi: QAInputs) -> QAReport:
     checks.append(asr_check(qi, words))
     checks += media_checks(qi)
     checks += framing_checks(qi)
-    checks.append(narrative_check(qi.clip))
+    checks.append(narrative_check(qi.clip, qi.transcript_words))
     passed = not any(not c.passed and c.severity == "error" for c in checks)
     return QAReport(
         clip_id=qi.clip.clip_id,

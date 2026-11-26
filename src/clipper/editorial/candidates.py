@@ -51,7 +51,7 @@ FLAG_RISK = {
     "starts_mid_sentence": 0.5,
     "story_continues_after": 0.3,
     "ends_with_question": 0.3,
-    "no_terminal_punctuation": 0.3,
+    "ends_mid_sentence": 0.3,
     "continues_after": 0.3,
     "ends_inside_question": 0.3,
 }

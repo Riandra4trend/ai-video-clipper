@@ -55,6 +55,8 @@ render:
 
 qa:
   asr_verify: true              # re-transcribe each render to verify burned captions
+  asr_verify_model: auto        # auto = the transcription model; "base" is lighter but misheard
+                                # 31-84% of fast Indonesian speech (large-v3-turbo: 3-17%)
 
 review:
   require_approval: false       # true = render only clips approved with `clipper approve`

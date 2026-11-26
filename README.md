@@ -273,6 +273,12 @@ and a `&t=…` start time is ignored (the whole video is processed). Settings: `
 `download.max_resolution` (e.g. `--set download.max_resolution=2160` for sharper 9:16 crops, at
 the cost of time) and `download.js_runtime`.
 
+**Languages.** The spoken language is detected automatically (`asr.language` forces one) and
+titles, hooks and descriptions are written in it (`profile.output_language` overrides).
+Tested on English and Indonesian. When the ASR leaves sentence ends unpunctuated, as Whisper
+does with fast conversational Indonesian, sentences end at clear pauses instead, and noisy
+speaker labels no longer split sentences.
+
 ## Reasoning backends and usage limits
 
 | Backend | Auth | Notes |
