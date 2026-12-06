@@ -126,11 +126,15 @@ class Studio:
         self.poster_lock = threading.Lock()
 
     def start(self, *, worker: bool = True) -> None:
+        from clipper.web.youtube import YouTube
+
+        self.youtube = YouTube(self)
         self.import_jobs()
         if worker:
             self.store.recover()
             self.worker = threading.Thread(target=self.work, name="clipper-studio", daemon=True)
             self.worker.start()
+            self.youtube.start()
 
     def stop(self) -> None:
         self.stop_event.set()

@@ -22,7 +22,9 @@ white work areas, cool light ground, and saffron selection. Manrope supplies a c
 sans hierarchy. A complete saffron frame connects the focused moment to its preview.
 
 STORY: Paste a link, choose AI/replay/both, follow durable processing, review each real result,
-leave feedback, and download the chosen aspect. Manual clips and unavailable replay data are
+leave individual or bulk feedback, and download one clip or a ZIP of the chosen aspect named
+after the source video. Bulk ratings leave existing feedback untouched. Each clip has an
+editable caption that includes the source link. Manual clips and unavailable replay data are
 labeled honestly. Feedback informs subsequent editorial prompts, not model-weight training.
 
 FIRST VIEWPORT: A 208px navy navigation rail; a labeled URL field and primary action across the

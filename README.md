@@ -108,6 +108,12 @@ Code (`sonnet`) as reasoner, both aspects, default settings:
 
 Why each component was chosen, with measurements: [docs/RESEARCH.md](docs/RESEARCH.md).
 
+## Setup lokal untuk teman / channel bersama
+
+Lihat **[panduan setup macOS, Windows, Linux, AI sendiri, dan channel @dapetmomen bersama](docs/SETUP_LOCAL_ID.md)**.
+Clone tidak membawa token YouTube, login AI, atau video. Gunakan satu laptop uploader aktif
+untuk channel bersama. Batas upload aplikasi: 10 per 24 jam; jadwal tayang tetap 3 per hari.
+
 ## Install
 
 Windows 11 x64 is the primary, tested platform; dependency versions are pinned to releases that
@@ -166,6 +172,10 @@ explains the fallback to AI analysis. A replay signal never overrides context or
 Existing CLI jobs are visible, and manually selected clips are explicitly labeled.
 
 Preview a clip, rate it from one to five stars, optionally add a comment, and download its MP4.
+Use **Unduh semua klip** for one ZIP named after the source video's YouTube title; it contains
+the currently selected aspect. Bulk feedback defaults to unrated clips; explicitly choosing all clips replaces existing
+feedback after confirmation. Individual ratings stay editable. Each clip also has an editable caption ready to copy, including the
+original video link.
 Ratings remain editable and persist in `workspace/studio.sqlite3`. Balanced examples of past
 positive and negative feedback are included in **subsequent jobs' editorial prompts**. This is
 preference guidance, not weight fine-tuning, and does not retrospectively rerank existing jobs.
@@ -382,3 +392,32 @@ src/clipper/
   [docs/RESEARCH.md](docs/RESEARCH.md#3-agent-clis-for-reasoning-subscription-auth).
 - The Windows FFmpeg "essentials" build is GPL (libx264): using it as an external executable is
   fine, redistributing it carries GPL obligations.
+
+
+### YouTube autopilot (local)
+
+The studio's YouTube panel connects a Desktop OAuth client stored at
+`workspace/youtube/client.json`. Tokens are stored with owner-only permissions in the ignored
+workspace. OAuth checks that the selected channel matches `@dapetmomen`. Enable autopilot explicitly
+on one designated upload laptop after login. Login requires upload and read-only YouTube permissions. Google OAuth Testing projects
+may require consent again after seven days; production configuration is needed for long use.
+
+After connection, the local worker checks the uploads playlists of Rockaroma ID (Kasih Paham
+Bro), Gofar Hilman (Grind Boys episodes), Authenticity ID (Naik Clas), and ABG Siniar every six
+hours. It considers the latest 30 uploads per channel, skips already processed videos and live
+streams, and accepts episodes between 20 minutes and four hours. One new episode is queued at
+a time while there are fewer than nine future upload slots. Only clips from automatically
+selected episodes with passed vertical-render QA enter the upload queue. Historical manual
+jobs are not published automatically.
+
+Slots are 12:00, 16:00, and 19:00 Asia/Jakarta, with at least two hours of upload lead time.
+These are initial test times, not channel-specific audience analytics. Uploads use resumable
+sessions and private visibility with `publishAt`; YouTube handles publication after scheduling.
+Ambiguous upload failures are held for inspection in YouTube Studio to prevent duplicates.
+Stopping autopilot prevents new work; videos already scheduled on YouTube remain scheduled.
+Keep the Mac and server awake for discovery, clipping, and uploading. Vercel Hobby and Workers
+Free cannot host the existing long-running Whisper/FFmpeg pipeline. Nothing is publicly deployed.
+
+Upload sessions are limited to 10 per rolling 24 hours in the local workspace. Known YouTube
+upload-limit rejections defer the whole uploader for 24 hours while keeping clips queued.
+Machine-specific config belongs in ignored `clipper.local.yaml`; see the setup guide above.

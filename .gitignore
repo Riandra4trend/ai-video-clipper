@@ -10,3 +10,8 @@ data/samples/
 *.egg-info/
 .env
 .env.*
+
+# Machine settings and Google credentials must never be committed.
+clipper.local.yaml
+client_secret*.json
+token.json

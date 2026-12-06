@@ -477,10 +477,13 @@ def load_config(
     overrides: dict[str, Any] | None = None,
 ) -> AppConfig:
     data: dict[str, Any] = {}
+    use_local = config_path is None
     if config_path is None and Path(DEFAULT_CONFIG_NAME).is_file():
         config_path = Path(DEFAULT_CONFIG_NAME)
     if config_path is not None:
         data = deep_merge(data, _read_yaml(config_path))
+    if use_local and Path("clipper.local.yaml").is_file():
+        data = deep_merge(data, _read_yaml(Path("clipper.local.yaml")))
     if profile_path is not None:
         data = deep_merge(data, load_profile_data(profile_path))
     if overrides:

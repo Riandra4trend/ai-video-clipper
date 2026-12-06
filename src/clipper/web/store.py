@@ -156,6 +156,44 @@ class Store:
             )
         return {"stars": stars, "comment": comment, "updated_at": stamp}
 
+    def rate_unrated(
+        self,
+        job_id: str,
+        clips: list[dict[str, Any]],
+        stars: int,
+        comment: str,
+        *,
+        include_rated: bool = False,
+    ) -> list[str]:
+        stamp = now()
+        rated: list[str] = []
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            for clip in clips:
+                values = (
+                    job_id,
+                    clip["clip_id"],
+                    stars,
+                    comment,
+                    json.dumps(clip["context"], ensure_ascii=False),
+                    stamp,
+                )
+                if include_rated:
+                    cursor = db.execute(
+                        "INSERT INTO feedback VALUES(?,?,?,?,?,?) "
+                        "ON CONFLICT(job_id,clip_id) DO UPDATE SET stars=excluded.stars, "
+                        "comment=excluded.comment,context=excluded.context,"
+                        "updated_at=excluded.updated_at",
+                        values,
+                    )
+                else:
+                    cursor = db.execute(
+                        "INSERT OR IGNORE INTO feedback VALUES(?,?,?,?,?,?)", values
+                    )
+                if cursor.rowcount:
+                    rated.append(str(clip["clip_id"]))
+        return rated
+
     def ratings(self, job_id: str) -> dict[str, dict[str, Any]]:
         with self.connection() as db:
             rows = db.execute(

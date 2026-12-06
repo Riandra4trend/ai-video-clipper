@@ -40,3 +40,14 @@ def test_invalid_settings_are_rejected_with_config_error(tmp_path: Path) -> None
         load_config(None, None, {"render": {"aspects": ["4:5"]}})
     with pytest.raises(ConfigError):
         load_config(None, None, {"reasoning": {"backend": "gpt-api"}})
+
+
+def test_local_machine_config_overlays_defaults_but_not_explicit_config(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    config = tmp_path / "clipper.yaml"
+    config.write_text("asr:\n  model: base\n")
+    (tmp_path / "clipper.local.yaml").write_text("asr:\n  model: small\n")
+    assert load_config().asr.model == "small"
+    assert load_config(config).asr.model == "base"

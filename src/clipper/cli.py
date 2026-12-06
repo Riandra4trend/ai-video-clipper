@@ -674,6 +674,25 @@ def add_clip(
 # ---------------------------------------------------------------- reports / tools
 
 
+@app.command("youtube-setup")
+def youtube_setup(
+    ctx: typer.Context,
+    client_file: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+) -> None:
+    """Install a Desktop OAuth client locally; sign in through the studio afterwards."""
+    from clipper.web.service import Studio
+    from clipper.web.youtube import YouTube
+
+    state = _state(ctx)
+    try:
+        youtube = YouTube(Studio(load_config(state.config, None, state.overrides)))
+        youtube.install_client(client_file)
+    except (ValueError, OSError) as exc:
+        _fail(exc)
+        return
+    console.print("OAuth client terpasang. Jalankan studio, lalu Hubungkan @dapetmomen.")
+
+
 @app.command()
 def serve(
     ctx: typer.Context,

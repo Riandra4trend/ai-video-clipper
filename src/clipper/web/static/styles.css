@@ -129,6 +129,7 @@ progress::-moz-progress-bar { background: #b78a08; }
 
 .results { margin-top: 30px; }
 .results-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 22px; margin-bottom: 18px; }
+.results-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 .result-heading { min-width: 0; }
 .results-header h2 { font-size: 19px; font-weight: 750; line-height: 1.5; max-width: 68ch; overflow-wrap: anywhere; }
 .results-header p { margin-top: 4px; color: var(--muted); font-size: 13px; }
@@ -136,6 +137,15 @@ progress::-moz-progress-bar { background: #b78a08; }
 .status-label .icon { width: 14px; height: 14px; }
 .status-label.pending { background: #fff1ca; color: #765816; }
 .mobile-video-picker { display: none; }
+.bulk-review { margin: 0 0 18px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 9px; background: white; }
+.bulk-review > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-size: 14px; font-weight: 700; }
+.bulk-review[open] > summary { margin-bottom: 12px; }
+.bulk-review-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bulk-review-row .select-wrap select { min-width: 218px; }
+.bulk-review-row [role='status'] { color: var(--success); font-size: 12px; }
+.bulk-comment { width: 100%; min-height: 40px; border: 1px solid #bdc6d5; border-radius: 7px; padding: 8px 10px; font-size: 14px; }
+.bulk-review .comment-label { margin: 12px 0 7px; }
+.bulk-review-note { margin-top: 8px; font-size: 12px; color: var(--muted); }
 .review-grid { display: grid; grid-template-columns: minmax(0, 1fr) 292px; grid-template-areas: 'viewer moments' 'feedback moments'; align-items: start; gap: 22px 28px; }
 .viewer { grid-area: viewer; min-width: 0; border-radius: var(--radius); border: 2px solid #c39825; background: var(--surface); overflow: hidden; }
 .video-frame { display: grid; place-items: center; height: clamp(310px, 41vh, 410px); min-height: 0; background: #101827; border-radius: 15px 15px 0 0; overflow: hidden; }
@@ -154,6 +164,11 @@ progress::-moz-progress-bar { background: #b78a08; }
 .clip-evidence { margin-top: 13px; font-size: 13px; color: #46536a; }
 .clip-evidence summary { font-weight: 650; cursor: pointer; width: fit-content; padding-block: 3px; }
 .clip-evidence ul { margin: 10px 0 0 18px; list-style: disc; display: grid; gap: 6px; max-width: 70ch; }
+.clip-caption { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.clip-caption summary { font-size: 13px; font-weight: 700; cursor: pointer; padding-block: 3px; }
+.clip-caption textarea { margin-top: 10px; min-height: 132px; }
+.caption-actions { display: flex; align-items: center; gap: 12px; margin-top: 9px; }
+.caption-actions [role='status'] { font-size: 12px; color: var(--success); }
 .qa-warning { padding-top: 9px; font-size: 12px; color: #8d5a18; }
 .moments-pane { grid-area: moments; min-width: 0; padding: 19px 17px; background: white; border: 1px solid var(--line); border-radius: var(--radius); }
 .pane-heading { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
@@ -264,6 +279,8 @@ textarea { resize: vertical; border: 1px solid #bdc6d5; border-radius: 8px; widt
   .form-help { font-size: 12px; line-height: 1.7; }
   .results { margin-top: 25px; }
   .results-header { gap: 10px; margin-bottom: 14px; }
+  .results-actions { flex-basis: 100%; justify-content: space-between; }
+  .results-header { flex-wrap: wrap; }
   .results-header h2 { font-size: 17px; }
   .results-header p { font-size: 12px; }
   .status-label { font-size: 11px; padding-inline: 6px; }
@@ -281,6 +298,11 @@ textarea { resize: vertical; border: 1px solid #bdc6d5; border-radius: 8px; widt
   .moment-title { align-self: end; }
   .moment-meta { grid-column: 2; margin-top: 6px; }
   .feedback-panel { padding: 20px 18px; }
+  .bulk-review { padding: 12px; }
+  .bulk-review-row { align-items: stretch; }
+  .bulk-review-row .select-wrap, .bulk-review-row .select-wrap select { width: 100%; }
+  .bulk-review-row .button { width: 100%; }
+  .bulk-review-row [role='status'] { width: 100%; }
   .feedback-heading h3 { font-size: 19px; }
   .feedback-heading p { font-size: 12px; max-width: 29ch; }
   .feedback-mark { width: 25px; height: 25px; }
@@ -302,3 +324,8 @@ textarea { resize: vertical; border: 1px solid #bdc6d5; border-radius: 8px; widt
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.youtube-panel { margin-top: 22px; }
+.youtube-panel h2 { font-size: 19px; }
+#youtube-queue { overflow-wrap: anywhere; max-height: 300px; overflow-y: auto; }
+@media (max-width: 700px) { .youtube-panel .feedback-heading { flex-wrap: wrap; } }

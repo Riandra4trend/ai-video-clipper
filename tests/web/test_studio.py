@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import io
 import json
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 from fastapi.testclient import TestClient
@@ -17,6 +19,30 @@ from clipper.web.store import Store
 
 JOB = "existing-test-job"
 CLIP = "m01"
+
+
+def add_second_clip(cfg: AppConfig) -> None:
+    job = cfg.workspace_dir / "jobs" / JOB
+    stage = job / "stages" / "render" / ("a" * 16)
+    edl_path = stage / "edl_final.json"
+    edl = EDL.model_validate_json(edl_path.read_text())
+    second = edl.clips[0].model_copy(
+        deep=True,
+        update={
+            "clip_id": "m02",
+            "rank": 2,
+            "title": "Momen kedua",
+            "start": 40,
+            "end": 70,
+            "duration": 30,
+        },
+    )
+    second.renders[0].output = "exports/02_m02/9x16.mp4"
+    export = job / second.renders[0].output
+    export.parent.mkdir(parents=True)
+    export.write_bytes(b"second-test-clip")
+    edl.clips.append(second)
+    edl_path.write_text(edl.model_dump_json())
 
 
 def test_runtime_failures_explain_recovery_without_exposing_stack_traces() -> None:
@@ -105,6 +131,62 @@ def test_existing_clips_preview_download_and_byte_ranges(completed: AppConfig) -
         assert download.status_code == 200
         assert download.headers["content-disposition"].startswith("attachment;")
         assert download.content.startswith(b"test-video-content")
+
+
+def test_bulk_download_uses_video_title_and_contains_selected_aspect(completed: AppConfig) -> None:
+    add_second_clip(completed)
+    with TestClient(create_app(completed, run_worker=False)) as client:
+        response = client.get(f"/api/runs/{JOB}/download-all?aspect=9x16")
+        assert response.status_code == 200
+        assert response.headers["content-type"] == "application/zip"
+        assert "filename*=utf-8''Video%20uji.zip" in response.headers["content-disposition"]
+        with ZipFile(io.BytesIO(response.content)) as archive:
+            assert archive.namelist() == [
+                "01 - Momen yang lengkap - 9x16.mp4",
+                "02 - Momen kedua - 9x16.mp4",
+            ]
+            assert archive.read(archive.namelist()[0]).startswith(b"test-video-content")
+            assert archive.read(archive.namelist()[1]) == b"second-test-clip"
+
+
+def test_bulk_feedback_rates_only_unrated_clips_and_keeps_per_clip_edits(
+    completed: AppConfig,
+) -> None:
+    add_second_clip(completed)
+    with TestClient(create_app(completed, run_worker=False)) as client:
+        first = client.put(
+            f"/api/runs/{JOB}/clips/{CLIP}/feedback", json={"stars": 5, "comment": "Sudah oke."}
+        )
+        assert first.status_code == 200
+        bulk = client.post(
+            f"/api/runs/{JOB}/feedback/bulk",
+            json={"stars": 4, "comment": "  Bagian ini kuat.  "},
+        )
+        assert bulk.status_code == 200
+        assert bulk.json()["rated_clip_ids"] == ["m02"]
+        assert bulk.json()["rated_count"] == 1
+
+        skipped = client.post(
+            f"/api/runs/{JOB}/feedback/bulk", json={"stars": 2, "comment": "Berubah."}
+        )
+        assert skipped.status_code == 200
+        assert skipped.json()["rated_count"] == 0
+        assert skipped.json()["skipped_count"] == 2
+
+        replaced = client.post(
+            f"/api/runs/{JOB}/feedback/bulk",
+            json={"stars": 3, "comment": "Semua momen menarik.", "include_rated": True},
+        )
+        assert replaced.status_code == 200
+        assert replaced.json()["rated_count"] == 2
+        assert replaced.json()["replaced_count"] == 2
+
+        edited = client.put(f"/api/runs/{JOB}/clips/m02/feedback", json={"stars": 5})
+        assert edited.status_code == 200
+        detail = client.get(f"/api/runs/{JOB}").json()
+        assert detail["clips"][0]["feedback"]["comment"] == "Semua momen menarik."
+        saved = detail["clips"][1]["feedback"]
+        assert saved["stars"] == 5 and saved["comment"] == ""
 
 
 def test_ratings_are_editable_durable_and_used_as_preference_examples(completed: AppConfig) -> None:

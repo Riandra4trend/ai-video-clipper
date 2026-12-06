@@ -12,6 +12,8 @@ dependencies = [
     "ctranslate2==4.8.3",
     "fastapi>=0.165.0",
     "faster-whisper>=1.1.0",
+    "google-api-python-client>=2.202.0",
+    "google-auth-oauthlib>=1.5.0",
     "librosa>=0.10.2",
     "mediapipe==1.1.1",
     "numba==0.68.0",  # librosa's JIT dependency
@@ -27,6 +29,7 @@ dependencies = [
     "typer>=0.15",
     # URL inputs; YouTube also needs a JavaScript runtime on PATH (Node.js >= 22 or Deno).
     # YouTube changes often: update with `uv lock --upgrade-package yt-dlp`.
+    "tzdata>=2026.6 ; sys_platform == 'win32'",
     "uvicorn>=0.54.0",
     "yt-dlp[default]>=2026.10.26",
 ]
@@ -93,6 +96,9 @@ module = [
     "pyannote.*",
     "torch.*",
     "yt_dlp.*",
+    "google.*",
+    "google_auth_oauthlib.*",
+    "googleapiclient.*",
 ]
 ignore_missing_imports = true
 

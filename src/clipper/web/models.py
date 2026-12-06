@@ -66,3 +66,9 @@ class FeedbackRequest(BaseModel):
     @classmethod
     def strip_comment(cls, value: str) -> str:
         return value.strip()
+
+
+class BulkFeedbackRequest(FeedbackRequest):
+    """One rating for unrated clips or an explicit replacement across the run."""
+
+    include_rated: bool = False

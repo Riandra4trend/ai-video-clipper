@@ -1,0 +1,13 @@
+# Copy to clipper.local.yaml (ignored by Git). Edit for this laptop.
+tools:
+  ffmpeg: ffmpeg
+  ffprobe: ffprobe
+reasoning:
+  backend: codex
+  codex:
+    executable: codex
+    model: null  # Use the local CLI default, or set a model available on your account.
+    reasoning_effort: medium
+asr:
+  device: cpu
+  compute_type: int8

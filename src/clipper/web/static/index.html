@@ -63,6 +63,13 @@
         </form>
       </section>
 
+      <section class="source-panel youtube-panel" aria-labelledby="youtube-heading">
+        <div class="feedback-heading"><div><h2 id="youtube-heading">YouTube autopilot</h2><p id="youtube-status" role="status">Memuat koneksi…</p></div><button id="youtube-connect" class="button secondary compact" type="button">Hubungkan @dapetmomen</button></div>
+        <p class="form-help">Rockaroma · Grind Boys · Authenticity · ABG Siniar. Terbit 12.00, 16.00, 19.00 WIB. Mac dan server perlu aktif untuk mencari, memproses, dan mengunggah.</p>
+        <div class="feedback-actions"><button id="youtube-toggle" class="button primary compact" type="button" disabled>Aktifkan autopilot</button><span id="youtube-error" class="inline-error" role="alert"></span></div>
+        <details class="clip-evidence"><summary>Antrean upload dan jadwal</summary><ul id="youtube-queue"></ul></details>
+      </section>
+
       <div id="connection-notice" class="notice warning" role="alert" hidden><span id="connection-message"></span><button id="reconnect-button" class="text-button" type="button">Coba lagi</button></div>
       <section id="processing-panel" class="processing-panel" aria-label="Status pemrosesan" hidden>
         <div class="processing-top"><div><strong id="process-title">Menyiapkan video</strong><p id="process-stage" aria-live="polite">Menunggu giliran</p></div><button id="resume-button" class="button secondary compact" type="button" hidden><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#refresh"/></svg>Lanjutkan proses</button></div>
@@ -71,15 +78,33 @@
       </section>
 
       <section class="results" aria-labelledby="results-title">
-        <div class="results-header"><div class="result-heading"><h2 id="results-title">Momen pilihan kamu</h2><p id="results-meta">Preview, nilai, lalu bawa pulang klipnya.</p></div><span id="result-status" class="status-label" hidden></span></div>
+        <div class="results-header"><div class="result-heading"><h2 id="results-title">Momen pilihan kamu</h2><p id="results-meta">Preview, nilai, lalu bawa pulang klipnya.</p></div><div class="results-actions"><a id="bulk-download" class="button secondary compact" hidden><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#download"/></svg><span>Unduh semua klip</span></a><span id="result-status" class="status-label" hidden></span></div></div>
         <div class="mobile-video-picker"><label for="mobile-run">Pilih video</label><div class="select-wrap"><select id="mobile-run"><option value="">Belum ada video</option></select><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#chevron"/></svg></div></div>
         <p id="run-notice" class="notice" hidden></p>
+
+        <details id="bulk-review" class="bulk-review" hidden>
+          <summary><span>Beri nilai massal</span><span id="bulk-unrated-count" class="count-label">0 belum dinilai</span></summary>
+          <form id="bulk-feedback-form">
+            <div class="bulk-review-row">
+              <label class="sr-only" for="bulk-scope">Klip yang akan diberi rating</label>
+              <div class="select-wrap"><select id="bulk-scope"><option value="unrated">Klip yang belum dinilai</option><option value="all">Semua klip · ganti feedback tersimpan</option></select><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#chevron"/></svg></div>
+              <label class="sr-only" for="bulk-stars">Rating untuk klip yang belum dinilai</label>
+              <div class="select-wrap"><select id="bulk-stars" required><option value="">Pilih rating</option><option value="1">1 bintang · Belum kena</option><option value="2">2 bintang · Kurang kuat</option><option value="3">3 bintang · Lumayan</option><option value="4">4 bintang · Bagus</option><option value="5">5 bintang · Kena banget</option></select><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#chevron"/></svg></div>
+              <button id="bulk-feedback-submit" class="button secondary compact" type="submit">Simpan rating massal</button>
+              <span id="bulk-feedback-status" role="status" aria-live="polite"></span>
+            </div>
+            <label class="comment-label" for="bulk-comment">Catatan yang sama <span>(opsional)</span></label>
+            <input id="bulk-comment" class="bulk-comment" type="text" maxlength="2000" placeholder="Misalnya: momennya kuat dan utuh.">
+            <p id="bulk-feedback-error" class="inline-error" role="alert" hidden></p>
+            <p id="bulk-review-note" class="bulk-review-note">Hanya klip yang belum dinilai. Rating yang sudah ada tetap aman dan bisa diedit per klip.</p>
+          </form>
+        </details>
 
         <div id="review-grid" class="review-grid" hidden>
           <section class="viewer" aria-labelledby="clip-title">
             <div class="video-frame"><video id="clip-video" controls playsinline preload="metadata" aria-label="Preview klip pilihan"></video></div>
             <div class="viewer-toolbar"><div id="aspect-tabs" class="aspect-tabs" role="group" aria-label="Format preview"></div><a id="download-button" class="button primary compact" download><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#download"/></svg>Unduh MP4</a></div>
-            <div class="clip-information"><div class="clip-title-row"><h3 id="clip-title"></h3><span id="clip-origin" class="origin-badge"></span></div><p id="clip-meta" class="clip-meta"></p><p id="clip-qa" class="qa-warning" hidden></p><details class="clip-evidence"><summary>Kenapa momen ini?</summary><ul id="clip-reasons"></ul></details></div>
+            <div class="clip-information"><div class="clip-title-row"><h3 id="clip-title"></h3><span id="clip-origin" class="origin-badge"></span></div><p id="clip-meta" class="clip-meta"></p><p id="clip-qa" class="qa-warning" hidden></p><details class="clip-evidence"><summary>Kenapa momen ini?</summary><ul id="clip-reasons"></ul></details><details class="clip-caption"><summary>Caption siap salin</summary><label class="sr-only" for="clip-caption">Caption video, bisa diedit sebelum disalin</label><textarea id="clip-caption" rows="5"></textarea><div class="caption-actions"><button id="copy-caption" class="button secondary compact" type="button"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#copy"/></svg>Salin caption</button><span id="caption-status" role="status" aria-live="polite"></span></div></details></div>
           </section>
 
           <aside id="moment-list-panel" class="moments-pane" aria-labelledby="moments-heading">

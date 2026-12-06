@@ -2,8 +2,8 @@ const $ = (id) => document.getElementById(id);
 const state = {
   runs: [], currentId: null, detail: null, clipId: null, aspect: null,
   ratedOnly: false, query: '', activeKey: null, detailSequence: 0,
-  drafts: new Map(), refreshing: false, historySignature: '', clipsSignature: '',
-  aspectRoster: '',
+  drafts: new Map(), captionDrafts: new Map(), refreshing: false,
+  historySignature: '', clipsSignature: '', aspectRoster: '', captionKey: null, bulkRunId: null,
 };
 const stages = {
   queued: 'Menunggu giliran', download: 'Mengunduh video YouTube',
@@ -47,6 +47,15 @@ function clock(seconds) {
 function duration(seconds) { return `${Math.round(seconds)} detik`; }
 function currentClip() { return state.detail?.clips.find((clip) => clip.clip_id === state.clipId); }
 function clipKey() { return `${state.currentId}:${state.clipId}`; }
+function makeCaption(run, clip) {
+  const hook = clip.description?.trim() || clip.reasons?.[0] || `Potongan pilihan dari "${run.title}".`;
+  return [
+    clip.title,
+    hook,
+    run.request?.url ? `Tonton video lengkapnya di sini:\n${run.request.url}` : '',
+    '#shorts',
+  ].filter(Boolean).join('\n\n');
+}
 function rememberRun(id) {
   try { localStorage.setItem('clipper.currentRun', id); } catch { /* Storage may be disabled. */ }
 }
@@ -259,7 +268,56 @@ function paintClip() {
   const reasons = manual ? ['Bagian ini dipilih manual untuk testing. Ini bukan hasil seleksi otomatis AI.'] : clip.reasons;
   $('clip-reasons').replaceChildren(...reasons.map((reason) => node('li', '', reason)));
   if (clip.replay_interest !== null) $('clip-reasons').append(node('li', '', `Intensitas replay relatif dari YouTube: ${Math.round(clip.replay_interest * 100)}%.`));
+  const key = clipKey();
+  if (state.captionKey !== key) {
+    state.captionKey = key;
+    if (!state.captionDrafts.has(key)) state.captionDrafts.set(key, makeCaption(state.detail, clip));
+    $('clip-caption').value = state.captionDrafts.get(key);
+    $('caption-status').textContent = '';
+  }
   bindFeedback(clip);
+  paintBulkTools(state.detail);
+}
+
+function paintBulkTools(run) {
+  const clips = run.clips || [];
+  show($('bulk-download'), clips.length > 0);
+  show($('bulk-review'), clips.length > 0);
+  if (!clips.length) return;
+  if (state.bulkRunId !== run.id) {
+    state.bulkRunId = run.id;
+    $('bulk-feedback-form').reset();
+    $('bulk-feedback-status').textContent = '';
+    show($('bulk-feedback-error'), false);
+    $('bulk-review').open = false;
+  }
+  updateBulkReview(run);
+  const selected = clips.find((clip) => clip.clip_id === state.clipId);
+  const render = selected?.renders.find((item) => item.aspect === state.aspect) || clips[0].renders[0];
+  const aspect = render.aspect.replace(':', 'x');
+  $('bulk-download').href = `/api/runs/${encodeURIComponent(run.id)}/download-all?aspect=${encodeURIComponent(aspect)}`;
+  $('bulk-download').querySelector('span').textContent = `Unduh semua klip ${render.aspect}`;
+  $('bulk-download').setAttribute('aria-label', `Unduh semua klip format ${render.aspect}, arsip bernama ${run.title}`);
+}
+
+function updateBulkReview(run = state.detail) {
+  if (!run) return;
+  const total = run.clips.length;
+  const rated = run.clips.filter((clip) => clip.feedback).length;
+  const unrated = total - rated;
+  const replace = $('bulk-scope').value === 'all';
+  $('bulk-unrated-count').textContent = replace
+    ? `${total} total · ${rated} rating akan diganti`
+    : `${unrated} belum dinilai · ${total} total`;
+  $('bulk-review-note').textContent = replace
+    ? rated
+      ? `${rated} rating dan komentar lama akan diganti setelah konfirmasi.`
+      : `Rating massal akan disimpan untuk ${total} klip.`
+    : unrated
+      ? 'Hanya klip yang belum dinilai; feedback tersimpan tetap aman.'
+      : 'Semua klip sudah dinilai. Pilih semua klip untuk mengganti feedback secara massal.';
+  $('bulk-feedback-submit').disabled = (replace ? total : unrated) === 0;
+  $('bulk-feedback-submit').textContent = replace ? 'Terapkan ke semua klip' : 'Simpan rating massal';
 }
 
 function paintEmpty(title, description, action = true) {
@@ -283,6 +341,7 @@ function paintDetail() {
   show($('run-notice'), Boolean(run.notice));
   paintProgress(run);
   paintHeatmap(run);
+  paintBulkTools(run);
   const available = run.clips.filter((clip) => !state.ratedOnly || clip.feedback);
   if (!available.length) {
     $('clip-video').pause();
@@ -439,6 +498,73 @@ $('feedback-form').addEventListener('submit', async (event) => {
     }
   } finally { $('save-feedback').disabled = false; }
 });
+$('clip-caption').addEventListener('input', () => {
+  if (state.captionKey) state.captionDrafts.set(state.captionKey, $('clip-caption').value);
+  $('caption-status').textContent = 'Caption bisa disalin.';
+});
+$('copy-caption').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText($('clip-caption').value);
+    $('caption-status').textContent = 'Caption disalin.';
+  } catch {
+    $('caption-status').textContent = 'Clipboard tidak tersedia. Pilih teks caption untuk menyalinnya.';
+  }
+});
+$('bulk-scope').addEventListener('change', () => {
+  updateBulkReview();
+  $('bulk-feedback-status').textContent = '';
+});
+$('bulk-feedback-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const stars = Number($('bulk-stars').value);
+  if (!stars || !state.currentId || !state.detail) return;
+  captureDraft();
+  const hasPendingDraft = state.detail.clips.some((clip) => state.drafts.get(`${state.currentId}:${clip.clip_id}`)?.dirty);
+  if (hasPendingDraft) {
+    $('bulk-feedback-status').textContent = 'Simpan dulu perubahan feedback per klip yang masih terbuka.';
+    return;
+  }
+  const runId = state.currentId;
+  const comment = $('bulk-comment').value.trim();
+  const includeRated = $('bulk-scope').value === 'all';
+  const existingCount = state.detail.clips.filter((clip) => clip.feedback).length;
+  if (includeRated && existingCount && !window.confirm(
+    `Rating dan komentar lama pada ${existingCount} klip akan diganti dengan feedback massal ini. Lanjutkan?`,
+  )) return;
+  const button = $('bulk-feedback-submit');
+  button.disabled = true;
+  $('bulk-feedback-status').textContent = 'Menyimpan rating…';
+  show($('bulk-feedback-error'), false);
+  try {
+    const result = await api(`/api/runs/${encodeURIComponent(runId)}/feedback/bulk`, {
+      method: 'POST', body: JSON.stringify({ stars, comment, include_rated: includeRated }),
+    });
+    for (const clipId of result.rated_clip_ids) {
+      const clip = state.detail.clips.find((item) => item.clip_id === clipId);
+      if (!clip) continue;
+      clip.feedback = { stars, comment, updated_at: new Date().toISOString() };
+      const key = `${runId}:${clipId}`;
+      state.drafts.set(key, { stars, comment, dirty: false });
+      if (key === state.activeKey) {
+        document.querySelectorAll('input[name="stars"]').forEach((input) => { input.checked = Number(input.value) === stars; });
+        $('feedback-comment').value = comment;
+        $('rating-label').textContent = ratingLabels[stars];
+        $('feedback-status').textContent = 'Feedback tersimpan';
+        paintStars(stars);
+      }
+    }
+    $('bulk-feedback-status').textContent = `${result.rated_count} klip diberi nilai${result.replaced_count ? ` · ${result.replaced_count} feedback lama diganti` : result.skipped_count ? ` · ${result.skipped_count} feedback lama tetap aman` : ''}.`;
+    $('bulk-feedback-form').reset();
+    paintClipList();
+    await refresh();
+  } catch (error) {
+    $('bulk-feedback-error').textContent = error.message;
+    show($('bulk-feedback-error'), true);
+    $('bulk-feedback-status').textContent = 'Rating belum tersimpan.';
+  } finally {
+    updateBulkReview();
+  }
+});
 $('resume-button').addEventListener('click', async () => {
   $('resume-button').disabled = true;
   try {
@@ -459,3 +585,44 @@ async function poll() {
   setTimeout(poll, active ? 3000 : 12000);
 }
 poll();
+
+let youtubeState = null;
+async function paintYouTube() {
+  try {
+    youtubeState = await api('/api/youtube');
+    $('youtube-status').textContent = youtubeState.connected
+      ? `${youtubeState.channel_title || '@dapetmomen'} · ${youtubeState.enabled ? 'Autopilot aktif' : 'Autopilot berhenti'}`
+      : youtubeState.configured ? 'OAuth siap. Hubungkan channel untuk memulai.' : 'File OAuth belum dikonfigurasi.';
+    $('youtube-toggle').disabled = !youtubeState.connected;
+    $('youtube-toggle').textContent = youtubeState.enabled ? 'Hentikan autopilot' : 'Aktifkan autopilot';
+    $('youtube-connect').hidden = youtubeState.connected;
+    $('youtube-error').textContent = youtubeState.error || '';
+    $('youtube-queue').replaceChildren(...youtubeState.uploads.map((upload) => {
+      const item = node('li');
+      const date = new Date(upload.publish_at).toLocaleString('id-ID', {timeZone: 'Asia/Jakarta'});
+      item.textContent = `${upload.title} · ${date} WIB · ${upload.state}${upload.error ? ' · ' + upload.error : ''}`;
+      if (upload.video_id) {
+        const link = node('a', '', ' Buka YouTube');
+        link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(upload.video_id)}`;
+        link.target = '_blank'; link.rel = 'noopener'; item.append(link);
+      }
+      return item;
+    }));
+    if (!youtubeState.uploads.length) $('youtube-queue').append(node('li', '', 'Belum ada antrean otomatis.'));
+  } catch (error) { $('youtube-error').textContent = error.message; }
+}
+$('youtube-connect').addEventListener('click', async () => {
+  try {
+    const response = await api('/api/youtube/connect', {method: 'POST'});
+    window.location.assign(response.url);
+  } catch (error) { $('youtube-error').textContent = error.message; }
+});
+$('youtube-toggle').addEventListener('click', async () => {
+  $('youtube-toggle').disabled = true;
+  try {
+    await api('/api/youtube/autopilot', {method: 'PUT', body: JSON.stringify({enabled: !youtubeState?.enabled})});
+    await paintYouTube();
+  } catch (error) { $('youtube-error').textContent = error.message; $('youtube-toggle').disabled = false; }
+});
+paintYouTube();
+setInterval(() => { if (!document.hidden) paintYouTube(); }, 15000);

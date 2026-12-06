@@ -30,7 +30,8 @@ reuses the same workspace, artifacts, and caches. No public hosting or accounts 
 - The number of delivered clips follows quality, with no fixed six-clip output target.
 - Star ratings and optional comments persist locally and inform subsequent editorial prompts.
   They do not fine-tune model weights.
-- Preview, feedback, progress, error recovery, and per-clip downloads are in scope.
+- Preview, individual and bulk feedback, progress, error recovery, per-clip downloads, a
+  source-title archive of all clips, and editable captions with the source link are in scope.
 - A full video editor, publishing integrations, billing, and team features are out of scope.
 
 ## Evidence on Hand
